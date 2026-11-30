@@ -18,6 +18,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 
 from collect_marketplaces import REQUEST_DELAY_SECONDS, bunjang_description, joongna_description, joongna_safe_trade_count  # noqa: E402
+from seller_privacy import load_salt, scrub_payload  # noqa: E402
 from normalize_mcp_refresh import CATALOG, DEFECT_VARIANT, UNKNOWN_CAPACITY_VARIANT, normalize  # noqa: E402
 
 KST = timezone(timedelta(hours=9))
@@ -210,6 +211,8 @@ def main() -> None:
     )
     payload = normalize_with_descriptions(json.loads(raw_path.read_text()), json.loads(CATALOG.read_text()))
     attach_joongna_safety(payload)
+    # 안전거래 확인에는 원래 번호가 필요하니 확인이 끝난 뒤, 파일로 쓰기 직전에 가린다.
+    scrub_payload(payload, load_salt())
     import_path = IMPORTS_DIR / f"{run_id}.json"
     import_path.write_text(json.dumps(payload, ensure_ascii=False, separators=(",", ":")) + "\n")
     print(f"정규화: {import_path.relative_to(ROOT)} · 매물 {len(payload['listings'])}건")
