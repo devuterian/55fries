@@ -16,7 +16,10 @@
   "allOf": [
     {
       "if": {"properties": {"verification_status": {"const": "verified"}}},
-      "then": {"required": ["safe_trade_count"]}
+      "then": {
+        "required": ["safe_trade_count"],
+        "properties": {"safe_trade_count": {"type": "integer", "minimum": 0}}
+      }
     },
     {
       "if": {"properties": {"verification_status": {"const": "unavailable"}}},

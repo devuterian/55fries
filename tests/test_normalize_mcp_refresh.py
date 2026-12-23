@@ -1,8 +1,14 @@
+import json
 import unittest
+from collections import defaultdict
+from pathlib import Path
+from unittest.mock import patch
+
+from scripts import normalize_mcp_refresh as refresh
 
 from scripts.normalize_mcp_refresh import (
     DEFECT_VARIANT, UNKNOWN_CAPACITY_VARIANT, body_capacity, capacity, choose_variant, classify, comparable,
-    mentions_defect, model_matches, normalize, normalize_v2,
+    is_title_valid_for_catalog_item as valid, mentions_defect, model_matches, normalize, normalize_v2,
 )
 
 
@@ -161,9 +167,6 @@ class ModelMatchTest(unittest.TestCase):
         self.assertEqual(result["quality_issues"], [])
 
 
-if __name__ == "__main__":
-    unittest.main()
-
 
 class NormalizeV2Test(unittest.TestCase):
     CATALOG = {"products": [{"brand": "Sony", "model": "Sony a7 IV", "variant": "바디"}]}
@@ -314,7 +317,6 @@ class AddedGadgetTest(unittest.TestCase):
             ("RTX 4070", "RTX 4070 SUPER 12GB"),
             ("RTX 4070 Super", "RTX 4070 Ti SUPER 16GB"),
             ("Sony WH-1000XM5", "소니 WF-1000XM5 이어폰"),
-            ("Mac mini M4", "맥미니 M4 Pro 24GB"),
             ("Galaxy Tab S10", "갤럭시 탭 S10 Lite 128GB"),
             ("iPhone 17", "아이폰 17에어 256기가"),
         ]
@@ -322,6 +324,7 @@ class AddedGadgetTest(unittest.TestCase):
             with self.subTest(model=model, title=title):
                 self.assertFalse(model_matches(model, title))
         accepted = [
+            ("Mac mini M4", "맥미니 M4 Pro 24GB"),
             ("AirPods 4 ANC", "에어팟4 노이즈캔슬링 미개봉"),
             ("AirPods Pro 2", "에어팟 프로2 C타입"),
             ("Galaxy Tab S10 Ultra", "갤럭시탭 S10 울트라 256"),
@@ -354,3 +357,126 @@ class AddedGadgetTest(unittest.TestCase):
         ps5 = {"brand": "SONY", "model": "PlayStation 5", "variant": "디스크"}
         self.assertFalse(comparable(ps5, "PS5 파이널판타지 레조넌스 컬렉터스 한정판", None, 330_000))
         self.assertTrue(comparable(ps5, "PS5 슬림 디스크 풀박스", None, 450_000))
+
+
+class CatalogRegressionTest(unittest.TestCase):
+    def test_all_queries_and_variants(self):
+        products = defaultdict(list)
+        inactive = set()
+        for item in json.loads(refresh.CATALOG.read_text())["products"]:
+            if item.get("active", True):
+                products[item["model"]].append(item)
+            else:
+                inactive.add(item["model"])
+        self.assertEqual(inactive, {"iPhone 17 Plus", "Galaxy Tab S10"})
+        queries = json.loads((refresh.ROOT / "config/search-queries.json").read_text())["queries"]
+        self.assertEqual(set(products), {q["model"] for q in queries})
+        for query in queries:
+            model, word = query["model"], query["search_word"]
+            for item in products[model]:
+                with self.subTest(model=model, variant=item["variant"]):
+                    title = f"{word} {item['variant']}"
+                    self.assertEqual(classify(model, title, None, 4_000_000, products), item)
+                    if refresh.minimum_price(item) < 100_000:
+                        self.assertLessEqual(query["min_price_krw"], refresh.minimum_price(item))
+
+    def test_historical_titles(self):
+        for title in (None, "", "   "):
+            self.assertTrue(valid("Galaxy S22", "256GB", title))
+        for text in (
+            "(구매)", "구매 합니다", "구매합니다", "구매하고 싶습니다", "구입해봅니다", "구매해요", "구매원합니다",
+            "구매", "구입", "구함", "삽니다", "매입", "교신", "추가금 드려요", "→", "사기조심", "사기 주의", "사기꾼",
+            "번호이동", "신규가입", "기기변경", "기변 특가", "선약", "공시지원", "요금제 조건", "재고정리", "선착순 한정판매",
+            "헤드밴드", "헤어밴드", "매직키보드", "배터리그립", "세로그립", "수중하우징", "하우징", "노티캠", "필터세트",
+            "액션팟", "포켓포토프린터", "포토프린터", "악세사리", "액세서리", "S펜", "에스펜", "망원 렌즈 키트",
+            "애플펜슬", "애플펜스", "박스만", "공박스", "박스", "핫토이", "피규어",
+        ):
+            with self.subTest(text=text):
+                self.assertFalse(valid("iPhone 16", "256GB", "아이폰16 " + text))
+        for text in (
+            "정품 구매 후 사용", "2025년 10월 구매", "공홈 구매", "풀박스", "미개봉 박스",
+            "256GB 기변용 판매", "256GB 기변으로 판매합니다", "256GB 본체+박스", "256GB + 액세서리 증정",
+        ):
+            self.assertTrue(valid("iPhone 16", "256GB", "아이폰16 " + text), text)
+        for text in ("포탈", "플레이스테이션 포탈", "VR2", "PSVR2", "콜렉터", "컬렉터", "브레이서BOX", "타이틀", "한정판"):
+            self.assertFalse(valid("PlayStation 5", "디스크", "PS5 " + text), text)
+        self.assertTrue(valid("Nintendo Switch OLED", "본체", "닌텐도 스위치 OLED 본체 한정판 풀박스"))
+
+    def test_earbud_case_and_sets(self):
+        for model, title in (("AirPods Pro 2", "에어팟 프로2 본체 (8핀, A2700)"), ("AirPods 4", "에어팟4 본체"),
+                             ("AirPods Pro 3", "에어팟 프로3 (8핀) 본체"), ("Galaxy Buds4 Pro", "버즈4 프로 본체만")):
+            self.assertFalse(valid(model, "완제품", title), title)
+        for text in ("+양쪽", "유닛 포함", "양쪽 포함", "풀구성", "미개봉", "완제품"):
+            self.assertTrue(valid("AirPods 4", "기본", "에어팟4 본체 " + text), text)
+        for text in ("노캔x", "노캔 x", "노캔미지원", "일반"):
+            self.assertFalse(valid("AirPods 4 ANC", "기본", "에어팟4 " + text), text)
+
+    def test_model_boundaries(self):
+        for model, title in (
+            ("Fujifilm X-M5", "wf-100xm5"), ("Fujifilm X-M5", "소니 WH-1000XM5 헤드폰"),
+            ("Fujifilm X100VI", "rx100vii"), ("Galaxy S22", "갤럭시 OS 22.2"), ("OM System TG-7", "PowerShot G7X"),
+            ("Sony a7R VI", "소니 a7R V"), ("Sony a7R VI", "ILCE-7RM5 a7r6"), ("Sony a7R V", "a7R VI"),
+            ("iPhone 18 Pro", "아이폰18 프로 맥스"), ("Galaxy Z Fold8", "폴드8 울트라"), ("Galaxy Tab S11", "탭 S11 울트라"),
+            ("Galaxy Watch Ultra", "갤럭시워치 울트라2"), ("ROG Ally X", "ROG Xbox Ally X"), ("AirPods Max", "에어팟 맥스2"),
+            ("Sony ZV-E10 II", "소니 ZV-E10"), ("Sony FX3", "소니 FX30"), ("Steam Deck LCD", "스팀덱 OLED"),
+            ("MacBook Pro M4", "맥북프로 M4 Pro"), ("Galaxy Tab S10 FE", "갤럭시탭 S10 FE+"),
+        ):
+            self.assertFalse(valid(model, "기본", title), (model, title))
+        for text in ("삼성케어플러스", "애플케어플러스", "케어플러스", "LG U+", "LGU+", "유플러스", "U+"):
+            self.assertFalse(model_matches("Galaxy S25+", "갤럭시 S25 " + text), text)
+            self.assertTrue(model_matches("Galaxy S25", "갤럭시 S25 " + text), text)
+            self.assertTrue(model_matches("Galaxy S25+", "갤럭시 S25+ " + text), text)
+        for model, title in (("Fujifilm X-M5", "후지필름 X-M5 바디"), ("OM System TG-7", "OM SYSTEM TG-7"),
+                             ("GoPro MISSION 1 PRO", "고프로 미션1 프로"), ("Sony ZV-E10 II", "ZV-E10M2")):
+            self.assertTrue(valid(model, "바디", title), title)
+
+    def test_defect_context(self):
+        for text in ("잠금", "아이클라우드 잠금", "분실 잠금", "MDM 잠금", "화면 잠금", "내부X", "내부 x", "내부 화면 X",
+                     "내부화면 불량", "화면멍", "멍 있음", "멍있음", "액정 줄", "화면 줄", "세로줄", "가로줄", "하자 있음", "하자 조금", "액정멍"):
+            title = "아이폰16 " + text
+            self.assertTrue(mentions_defect(title), text)
+            self.assertFalse(valid("iPhone 16", "256GB", title), text)
+            self.assertTrue(valid("iPhone 16", DEFECT_VARIANT, title), text)
+        for text in ("고장X", "고장x", "파손 없음", "파손없이", "잔상없음", "번인 없음", "멍 없음", "하자 없음", "하자x", "파손보험"):
+            title = "아이폰16 " + text
+            self.assertTrue(valid("iPhone 16", "256GB", title), text)
+            self.assertFalse(valid("iPhone 16", DEFECT_VARIANT, title), text)
+        self.assertTrue(mentions_defect("구매 후 잔상은 없으나 뒷판 파손이 있어요", body=True))
+        self.assertTrue(mentions_defect("애케플 파손보험 가입, 액정 파손"))
+        self.assertTrue(valid("iPhone 16", DEFECT_VARIANT, "아이폰 16 256GB"))
+
+    def test_gpu_and_storage(self):
+        for model, sizes in (("RTX 5060 Ti", ["8GB", "16GB"]), ("RTX 4060 Ti", ["8GB", "16GB"]),
+                             ("RTX 3060", ["8GB", "12GB"]), ("RTX 3080", ["10GB", "12GB"])):
+            for size in sizes:
+                self.assertEqual(choose_variant(model, sizes, f"{model} {size}"), size)
+            self.assertIsNone(choose_variant(model, sizes, model + " 24GB"))
+        self.assertEqual(choose_variant("RTX 3080", ["10GB", "12GB"], "RTX 3080"), "10GB")
+        self.assertEqual(body_capacity("64기가"), "64GB")
+        for base in ("RTX 4060", "RTX 3060", "RTX 3070", "RTX 5060", "RTX 4070", "RTX 4080"):
+            for suffix in (" Ti", " Super"):
+                self.assertFalse(model_matches(base, base + suffix))
+        for text in ("급", "성능", "동급", "=rtx", "대체", "노트북", "랩탑", "타이탄", "Flow Z13", "XG Mobile", "Ultra9", "i9", "i7", "HX",
+                     "게이밍노트북", "조립PC", "컴퓨터 본체", "본체+", "모니터 포함"):
+            self.assertFalse(valid("RTX 5070 Ti", "16GB", "RTX 5070 Ti " + text), text)
+        self.assertFalse(valid("RTX 5070 Ti", "16GB", "RX 9070 XT (RTX 5070 Ti급)"))
+
+    def test_cli_scrubs_with_or_without_salt(self):
+        for salt in (b"test", refresh.seller_privacy.SaltMissing()):
+            item = {"marketplace": "joongna", "seller_external_id": "12345", "seller_name": "private-name",
+                    "raw": {"source_item": {"seller_id": "12345", "seller_name": "private-name"}}}
+            payload = {"listings": [item], "seller_safety_checks": []}
+            with patch.object(refresh.seller_privacy, "load_salt", side_effect=[salt]), \
+                 patch.object(refresh, "normalize", return_value=payload), patch("sys.argv", ["cli", "raw", "out"]), \
+                 patch.object(Path, "read_text", return_value="{}"), patch.object(Path, "mkdir"), \
+                 patch.object(Path, "write_text") as write, patch("builtins.print"):
+                refresh.main()
+                self.assertNotIn("private-name", write.call_args.args[0])
+                self.assertNotEqual(item["seller_external_id"], "12345")
+                self.assertEqual(item["seller_external_id"], item["raw"]["source_item"]["seller_id"])
+                if isinstance(salt, bytes):
+                    self.assertEqual(item["seller_external_id"], refresh.seller_privacy.pseudonym(salt, "joongna", "12345"))
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -18,7 +18,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 
 from collect_marketplaces import REQUEST_DELAY_SECONDS, bunjang_description, joongna_description, joongna_safe_trade_count  # noqa: E402
-from seller_privacy import load_salt, scrub_payload  # noqa: E402
+from seller_privacy import load_salt, pseudonym, scrub_payload  # noqa: E402
 from normalize_mcp_refresh import CATALOG, DEFECT_VARIANT, UNKNOWN_CAPACITY_VARIANT, normalize  # noqa: E402
 
 KST = timezone(timedelta(hours=9))
@@ -38,25 +38,53 @@ DETAIL_ROUNDS = 3
 # 중고나라 상품 페이지는 몰아서 부르면 한동안 403으로 막는다. 번개장터 API는 여유가 있다.
 DETAIL_WORKERS = {"bunjang": 4, "joongna": 2}
 BLOCKED_COOLDOWN_SECONDS = 60
-BLOCKED_GIVE_UP = 30
+BLOCKED_GIVE_UP = 6
 
 
-def attach_joongna_safety(payload: dict) -> None:
+def recent_checks(as_of: str) -> dict[str, dict]:
+    # DB의 (seller_id, checked_at)는 회차별로 고유해야 한다. 캐시 수명은 최초 조회 시각 기준이다.
+    now = datetime.fromisoformat(as_of)
+    checks = {}
+    for path in sorted(IMPORTS_DIR.glob("auto-*.json"), reverse=True)[:3]:
+        for check in json.loads(path.read_text()).get("seller_safety_checks", []):
+            if check["marketplace"] != "joongna" or check["verification_status"] != "verified":
+                continue
+            when = datetime.fromisoformat((check.get("raw") or {}).get("cached_checked_at", check["checked_at"]))
+            if now - timedelta(days=7) <= when <= now:
+                checks.setdefault(check["seller_external_id"], {**check, "checked_at": when.isoformat()})
+    return {key: value for key, value in checks.items() if (value.get("safe_trade_count") or 0) >= 1}
+
+
+def listing_order(listing: dict) -> tuple:
+    return listing["price_krw"], listing.get("listing_url", "")
+
+
+def attach_joongna_safety(payload: dict, *, salt: bytes | None = None, cache=None, counts=None) -> None:
     checked_at = payload["fetched_at"]
-    counts: dict[str, int | None] = {}
+    if counts is None:
+        counts = {}
+    cached_dates = {}
+    sellers = set()
     by_product: dict[tuple[str, str, str], list[dict]] = {}
     for listing in payload["listings"]:
         if listing["marketplace"] == "joongna" and listing["state"] == "active" and listing["seller_external_id"]:
+            sellers.add(listing["seller_external_id"])
             by_product.setdefault((listing["brand"], listing["model"], listing["variant"]), []).append(listing)
+    if cache and salt:
+        for seller in sellers:
+            check = cache.get(pseudonym(salt, "joongna", seller))
+            if check:
+                counts[seller] = check["safe_trade_count"]
+                cached_dates[seller] = check["checked_at"]
     for listings in by_product.values():
-        listings.sort(key=lambda listing: listing["price_krw"])
+        listings.sort(key=listing_order)
         for listing in listings[:SAFETY_CHECKS_PER_PRODUCT]:
             seller = listing["seller_external_id"]
             if seller not in counts:
                 try:
                     counts[seller] = joongna_safe_trade_count(seller)
                 except Exception as error:
-                    print(f"안전거래 확인 실패: {seller}: {error}", file=sys.stderr)
+                    print(f"안전거래 확인 실패: {type(error).__name__}", file=sys.stderr)
                     counts[seller] = None
             if counts[seller]:
                 break
@@ -69,10 +97,11 @@ def attach_joongna_safety(payload: dict) -> None:
             "verification_status": "verified",
             "safe_trade_count": count,
             "source_url": f"https://web.joongna.com/store/{seller}",
-            "raw": {"source_field": "safeTradeCount"},
+            "raw": ({"cached_checked_at": cached_dates[seller]} if seller in cached_dates
+                    else {"source_field": "safeTradeCount"}),
         }
         for seller, count in sorted(counts.items())
-        if count is not None
+        if count is not None and seller in sellers
     ]
     zero = sum(1 for count in counts.values() if count == 0)
     print(f"중고나라 판매자 안전거래 확인: {len(payload['seller_safety_checks'])}명 (0회 {zero}명)")
@@ -86,31 +115,44 @@ class DetailFetcher:
         self.resume_at = {"bunjang": 0.0, "joongna": 0.0}
         self.blocked = Counter()
         self.failed = Counter()
+        self.streak = Counter()
 
-    def wait(self, marketplace: str) -> None:
-        delay = self.resume_at[marketplace] - time.monotonic()
-        if delay > 0:
+    def wait(self, marketplace: str) -> bool:
+        while True:
+            with self.lock:
+                if self.streak[marketplace] >= BLOCKED_GIVE_UP:
+                    return False
+                delay = self.resume_at[marketplace] - time.monotonic()
+            if delay <= 0:
+                return True
             time.sleep(delay)
 
     def fetch(self, marketplace: str, external_id: str) -> str | None:
         for attempt in range(2):
-            if self.blocked[marketplace] >= BLOCKED_GIVE_UP:
+            if not self.wait(marketplace):
                 return None
-            self.wait(marketplace)
             try:
-                if marketplace == "bunjang":
-                    return bunjang_description(external_id)
-                return joongna_description(external_id)
-            except urllib.error.HTTPError as error:
-                if error.code != 403 or attempt == 1:
-                    break
+                text = (bunjang_description if marketplace == "bunjang" else joongna_description)(external_id)
                 with self.lock:
+                    if self.streak[marketplace] < BLOCKED_GIVE_UP:
+                        self.streak[marketplace] = 0
+                if text is not None:
+                    return text
+                break
+            except urllib.error.HTTPError as error:
+                error.close()
+                with self.lock:
+                    if self.streak[marketplace] >= BLOCKED_GIVE_UP:
+                        break
+                    if error.code != 403:
+                        self.streak[marketplace] = 0
+                        break
                     self.blocked[marketplace] += 1
-                    if self.blocked[marketplace] == BLOCKED_GIVE_UP:
+                    self.streak[marketplace] += 1
+                    if self.streak[marketplace] >= BLOCKED_GIVE_UP:
                         print(f"{marketplace} 본문 요청이 계속 막혀 이번 회차엔 그만 읽습니다", file=sys.stderr)
-                    self.resume_at[marketplace] = max(
-                        self.resume_at[marketplace], time.monotonic() + BLOCKED_COOLDOWN_SECONDS
-                    )
+                        break
+                    self.resume_at[marketplace] = time.monotonic() + BLOCKED_COOLDOWN_SECONDS
             except Exception:
                 break
             finally:
@@ -120,23 +162,47 @@ class DetailFetcher:
         return None
 
     def fetch_all(self, keys: list[tuple[str, str]]) -> dict[tuple[str, str], str]:
-        results: dict[tuple[str, str], str] = {}
-        for marketplace, workers in DETAIL_WORKERS.items():
+        def market(marketplace):
             wanted = [key for key in keys if key[0] == marketplace]
-            with ThreadPoolExecutor(max_workers=workers) as pool:
-                for key, text in zip(wanted, pool.map(lambda key: self.fetch(*key), wanted)):
-                    # 못 읽은 매물은 기록하지 않는다. 다음 라운드에 다시 시도하고, 끝내 못 읽으면 제목만으로 분류된다.
-                    if text is not None:
-                        results[key] = text
-        return results
+            with ThreadPoolExecutor(max_workers=DETAIL_WORKERS[marketplace]) as pool:
+                texts = pool.map(lambda key: self.fetch(*key), wanted)
+                return {key: text for key, text in zip(wanted, texts) if text is not None}
+
+        with ThreadPoolExecutor(max_workers=2) as pool:
+            return {k: v for batch in pool.map(market, DETAIL_WORKERS) for k, v in batch.items()}
 
 
-def normalize_with_descriptions(raw: dict, catalog: dict) -> dict:
+def listing_key(item: dict) -> tuple[str, str]:
+    return item["marketplace"], item["external_listing_id"]
+
+
+def visible_keys(payload: dict) -> set[tuple[str, str]]:
+    limits = json.loads((ROOT / "config/pricing-rules.json").read_text())
+    safe = {(c["marketplace"], c["seller_external_id"]) for c in payload["seller_safety_checks"]
+            if c["verification_status"] == "verified" and (c.get("safe_trade_count") or 0) >= limits["safe_trade_min_count"]}
+    now = datetime.fromisoformat(payload["fetched_at"])
+    cutoff = now - timedelta(days=limits["current_listing_max_age_days"])
+    winners = {}
+    for item in sorted(payload["listings"], key=listing_order):
+        if item["state"] != "active" or not item.get("is_comparable", True):
+            continue
+        stamp = item.get("updated_at") or item.get("listed_at")
+        if not stamp or not cutoff <= datetime.fromisoformat(stamp) <= now:
+            continue
+        group = item["brand"], item["model"], item["variant"]
+        winners.setdefault((group, "current"), listing_key(item))
+        if (item["marketplace"], item.get("seller_external_id")) in safe:
+            winners.setdefault((group, "safe"), listing_key(item))
+    return set(winners.values())
+
+
+def normalize_with_descriptions(raw: dict, catalog: dict, *, salt: bytes | None = None) -> dict:
     """싼 매물의 본문을 읽고 다시 분류한다. 본문 때문에 칸이 바뀌면 새로 최저가가 된 매물도 읽는다."""
     descriptions: dict[tuple[str, str], str] = {}
     attempted: set[tuple[str, str]] = set()
     fetcher = DetailFetcher()
     payload = normalize(raw, catalog, descriptions)
+    initial = {listing_key(item): item["variant"] for item in payload["listings"]}
     for _ in range(DETAIL_ROUNDS):
         groups: dict[tuple[str, str, str, str], list[dict]] = {}
         for listing in payload["listings"]:
@@ -145,7 +211,7 @@ def normalize_with_descriptions(raw: dict, catalog: dict) -> dict:
         wanted = []
         for (_, _, variant, state), listings in groups.items():
             limit = DETAIL_CHECKS_UNKNOWN_CAPACITY if variant == UNKNOWN_CAPACITY_VARIANT else DETAIL_CHECKS[state]
-            listings.sort(key=lambda listing: listing["price_krw"])
+            listings.sort(key=listing_order)
             wanted += [
                 (listing["marketplace"], listing["external_listing_id"])
                 for listing in listings[:limit]
@@ -157,9 +223,26 @@ def normalize_with_descriptions(raw: dict, catalog: dict) -> dict:
         attempted.update(keys)
         descriptions.update(fetcher.fetch_all(keys))
         payload = normalize(raw, catalog, descriptions)
-    moved = Counter(listing["variant"] for listing in payload["listings"] if listing["raw"].get("description_checked"))
+    if salt:
+        cache = recent_checks(payload["fetched_at"])
+        counts = {}
+        retried = set()
+        while True:
+            attach_joongna_safety(payload, salt=salt, cache=cache, counts=counts)
+            # 한 번 실패한 본문도 실제 최저가가 되면 한 번 더 확인한다.
+            missing = visible_keys(payload) - descriptions.keys() - retried
+            if not missing:
+                break
+            retried.update(missing)
+            extra = fetcher.fetch_all(sorted(missing))
+            if not extra:
+                break
+            descriptions.update(extra)
+            payload = normalize(raw, catalog, descriptions)
+    moved = Counter(item["variant"] for item in payload["listings"]
+                    if listing_key(item) in initial and initial[listing_key(item)] != item["variant"])
     print(
-        f"본문 확인: {len(descriptions)}건 · 고장 {moved.get(DEFECT_VARIANT, 0)}건"
+        f"본문 확인: {len(descriptions)}건 · 이동 {sum(moved.values())}건 · 고장 {moved.get(DEFECT_VARIANT, 0)}건"
         f" · 용량 미확인 {moved.get(UNKNOWN_CAPACITY_VARIANT, 0)}건"
         f" · 못 읽음 {dict(fetcher.failed)} · 차단 {dict(fetcher.blocked)}"
     )
@@ -209,10 +292,10 @@ def main() -> None:
         "--joongna-pages", str(args.joongna_pages),
         "--bunjang-pages", str(args.bunjang_pages),
     )
-    payload = normalize_with_descriptions(json.loads(raw_path.read_text()), json.loads(CATALOG.read_text()))
-    attach_joongna_safety(payload)
+    salt = load_salt()
+    payload = normalize_with_descriptions(json.loads(raw_path.read_text()), json.loads(CATALOG.read_text()), salt=salt)
     # 안전거래 확인에는 원래 번호가 필요하니 확인이 끝난 뒤, 파일로 쓰기 직전에 가린다.
-    scrub_payload(payload, load_salt())
+    scrub_payload(payload, salt)
     import_path = IMPORTS_DIR / f"{run_id}.json"
     import_path.write_text(json.dumps(payload, ensure_ascii=False, separators=(",", ":")) + "\n")
     print(f"정규화: {import_path.relative_to(ROOT)} · 매물 {len(payload['listings'])}건")

@@ -15,8 +15,7 @@ on:
       - .github/workflows/refresh.yml
 
 permissions:
-  contents: write
-  actions: write
+  contents: read
 
 concurrency:
   group: daily-refresh
@@ -38,6 +37,9 @@ jobs:
           python3 scripts/normalize_mcp_refresh.py /tmp/smoke.json /tmp/smoke-import.json
 
   refresh:
+    permissions:
+      contents: write
+      actions: write
     if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     timeout-minutes: 150
@@ -49,23 +51,19 @@ jobs:
       - run: python3 -m pip install -r requirements-dev.txt
       - name: 수집과 정규화
         env:
+          REFRESH_DAYS: ${{ github.event_name == 'workflow_dispatch' && inputs.days || '25' }}
+          FIVEFIVEFRIES_SALT: ${{ secrets.FIVEFIVEFRIES_SALT }}
           SALMANHANGA_SALT: ${{ secrets.SALMANHANGA_SALT }}
-        run: python3 scripts/daily_refresh.py --days "${{ inputs.days || '25' }}"
+        run: |
+          if [[ ! "$REFRESH_DAYS" =~ ^[1-9][0-9]{0,2}$ ]] || (( REFRESH_DAYS > 365 )); then
+            echo "수집 기간은 1–365 사이의 정수여야 합니다" >&2
+            exit 1
+          fi
+          python3 scripts/daily_refresh.py --days "$REFRESH_DAYS"
       - name: 수집 결과가 직전보다 확 줄지 않았는지 점검
         run: python3 scripts/check_refresh_sanity.py
       - name: DB 재생성과 사이트 빌드
-        run: |
-          make build
-          make test
-          make verify
-      - name: 원본 보관
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: raw-${{ github.run_id }}
-          path: var/raw/
-          retention-days: 30
-          if-no-files-found: ignore
+        run: make build test verify
       - name: 커밋하고 배포
         env:
           GH_TOKEN: ${{ github.token }}
@@ -79,23 +77,30 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           message="data: 자동 갱신 $(TZ=Asia/Seoul date +%F)"
           git commit -m "$message"
+          collected=$(git rev-parse HEAD)
+          paths="$RUNNER_TEMP/collected-paths"
+          deleted="$RUNNER_TEMP/deleted-paths"
+          git diff --no-renames --diff-filter=AM --name-only -z HEAD^ HEAD -- data/imports data/aggregates > "$paths"
+          git diff --no-renames --diff-filter=D --name-only -z HEAD^ HEAD -- data/imports data/aggregates > "$deleted"
           # 수집하는 동안 main에 다른 커밋이 들어오면 push가 거절된다.
-          # dist는 합칠 수 없으니 최신 main 위에 수집 결과(imports·aggregates)만 다시 얹고 새로 빌드한다.
+          # dist는 합칠 수 없으니 최신 main 위에 이번 실행의 수집·정리 결과만 다시 얹고 새로 빌드한다.
           for attempt in 1 2 3; do
-            if git push; then
+            if git push origin "HEAD:refs/heads/${GITHUB_REF_NAME}"; then
               pushed=1
               break
             fi
+            if (( attempt == 3 )); then break; fi
             echo "push 거절됨(${attempt}회): 최신 main 위에 다시 빌드합니다"
-            rm -rf /tmp/collected && mkdir -p /tmp/collected
-            cp -R data/imports data/aggregates /tmp/collected/
             git fetch origin "${GITHUB_REF_NAME}"
-            git reset --hard "origin/${GITHUB_REF_NAME}"
-            rm -rf data/imports data/aggregates
-            cp -R /tmp/collected/imports /tmp/collected/aggregates data/
-            make build
-            make test
-            make verify
+            git switch --detach FETCH_HEAD
+            if [[ -s "$paths" ]]; then
+              git restore --source="$collected" --pathspec-from-file="$paths" --pathspec-file-nul
+            fi
+            if [[ -s "$deleted" ]]; then
+              xargs -0 rm -f -- < "$deleted"
+            fi
+            python3 scripts/check_refresh_sanity.py
+            make build test verify
             git add -A data dist
             if git diff --cached --quiet; then
               echo "다시 빌드해 보니 바뀐 데이터가 없습니다"

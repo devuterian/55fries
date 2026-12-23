@@ -1,9 +1,13 @@
 #!/usr/bin/env python3
 from __future__ import annotations
 
+import argparse
 import hashlib
+import os
 import json
 import sys
+from concurrent.futures import ProcessPoolExecutor
+from functools import cache
 from pathlib import Path
 
 from jsonschema import Draft202012Validator, FormatChecker
@@ -13,6 +17,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SCHEMAS = ROOT / "schemas"
 
 
+@cache
 def schema_registry() -> Registry:
     registry = Registry()
     for path in SCHEMAS.glob("*.json"):
@@ -26,14 +31,17 @@ def load(path: Path) -> object:
     return json.loads(path.read_text())
 
 
+@cache
+def validator(schema_name: str) -> Draft202012Validator:
+    return Draft202012Validator(
+        load(SCHEMAS / schema_name), registry=schema_registry(), format_checker=FormatChecker()
+    )
+
+
 def validate(path: Path, schema_name: str) -> object:
     instance = load(path)
-    schema_path = SCHEMAS / schema_name
-    schema = load(schema_path)
     errors = sorted(
-        Draft202012Validator(
-            schema, registry=schema_registry(), format_checker=FormatChecker()
-        ).iter_errors(instance),
+        validator(schema_name).iter_errors(instance),
         key=lambda error: list(error.absolute_path),
     )
     if errors:
@@ -65,20 +73,36 @@ def validate_catalog() -> None:
         keys.add(key)
 
 
+def validate_import(path: Path) -> None:
+    # 큰 매물 목록을 부모 프로세스로 다시 복사하지 않는다.
+    validate(path, "listing-import.schema.json")
+
+
 def main() -> None:
+    parser = argparse.ArgumentParser(description="가격표와 수집 JSON 스키마 검사")
+    parser.add_argument("--latest-only", action="store_true", help="날짜별 자료는 최신 파일만 검사")
+    args = parser.parse_args()
     validate(ROOT / "config" / "pricing-rules.json", "pricing-rules.schema.json")
     validate_catalog()
-    for path in sorted((ROOT / "data" / "raw").glob("*.json")):
-        validate(path, "mcp-refresh-raw.schema.json")
-    for path in sorted((ROOT / "data" / "imports").glob("*.json")):
-        schema = (
-            "legacy-price-guide.schema.json"
-            if path.name.startswith("legacy-")
-            else "listing-import.schema.json"
-        )
-        validate(path, schema)
-    for path in sorted((ROOT / "data" / "aggregates").glob("*.json")):
-        validate(path, "sold-average.schema.json")
+    for directory, schema in [("raw", "mcp-refresh-raw.schema.json"), ("aggregates", "sold-average.schema.json")]:
+        paths = sorted((ROOT / "data" / directory).glob("*.json"), key=lambda p: p.stem[-10:])
+        for path in paths[-1:] if args.latest_only else paths:
+            validate(path, schema)
+    imports = sorted((ROOT / "data" / "imports").glob("*.json"))
+    automatic = []
+    for path in imports:
+        if path.name.startswith("auto-"):
+            automatic.append(path)
+        elif path.name.startswith("legacy-"):
+            validate(path, "legacy-price-guide.schema.json")
+        else:
+            validate_import(path)
+    if args.latest_only or len(automatic) < 2:
+        for path in automatic[-1:]:
+            validate_import(path)
+    else:
+        with ProcessPoolExecutor(max_workers=min(4, os.cpu_count() or 1)) as pool:
+            list(pool.map(validate_import, automatic))
     dist = ROOT / "dist" / "data.json"
     payload = load(dist)
     schema = (

@@ -7,27 +7,28 @@ import time
 import json
 import sys
 import statistics
-import urllib.error
 import urllib.parse
-import urllib.request
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+from collect_marketplaces import JOONGNA_SEARCH_URL, JOONGNA_SOLD, request_json  # noqa: E402
+
 AGGREGATES = ROOT / "data" / "aggregates"
 KST = timezone(timedelta(hours=9))
 API_URL = "https://search-api.joongna.com/v4/analysis/product-price/scatter-plot"
 WINDOW_DAYS = 90
 DISCOUNT_PERCENT = 15
 ROUNDING_KRW = 10_000
-JOONGNA_SEARCH_URL = "https://search-api.joongna.com/v3/search/all"
-LISTING_USER_AGENT = (
-    "Mozilla/5.0 (compatible; 55fries-price-guide/1.0; "
-    "+https://devuterian.github.io/55fries/)"
-)
 LISTING_MAX_PAGES = 8
 LISTING_DELAY_SECONDS = 0.4
+CHART_ALIASES = {
+    "OM System TG-7": "올림푸스 TG-7",
+    "GoPro MISSION 1": "고프로 미션 1",
+    "GoPro MISSION 1 PRO": "고프로 미션 1 프로",
+}
 
 # 기본형 검색에는 변형(울트라/플러스/프로/프로맥스/엣지/FE 등)과 악세서리가 섞여
 # 평균이 부풀려진다. 제목에 아래 말이 들어간 매물은 평균 표본에서 뺀다.
@@ -38,35 +39,35 @@ ACCESSORY_EXCLUDE = [
 ]
 
 
-def _build_model_exclude() -> dict[str, list[str]]:
-    table: dict[str, list[str]] = {}
-    # 갤럭시 S 기본형: 울트라/플러스/엣지/FE 변형을 뺀다.
-    for base in ("Galaxy S22", "Galaxy S23", "Galaxy S24", "Galaxy S25", "Galaxy S26"):
-        table[base] = ["울트라", "플러스", "엣지", "ultra", "plus", "edge", "fe"]
-    # 아이폰 기본형: 프로/플러스/프로맥스/미니/{n}e 변형을 뺀다.
-    for n in (13, 14, 15, 16, 17):
-        table[f"iPhone {n}"] = [
-            "프로", "플러스", "맥스", "미니", "pro", "plus", "max", "mini", f"{n}e",
-        ]
-    # 아이폰 프로: 프로맥스를 뺀다.
-    for pro in ("iPhone 14 Pro", "iPhone 15 Pro", "iPhone 16 Pro", "iPhone 17 Pro"):
-        table[pro] = ["맥스", "max", "프로맥스"]
-    return table
-
-
-MODEL_EXCLUDE = _build_model_exclude()
-
-
 def _normalize(text: str) -> str:
     return re.sub(r"\s+", "", text).lower()
 
 
 def model_excludes(model: str) -> list[str] | None:
     """제목 필터로 평균을 낼 모델이면 제외어 목록, 아니면 None(=차트 사용)."""
-    terms = MODEL_EXCLUDE.get(model)
-    if terms is None:
-        return None
-    return terms + ACCESSORY_EXCLUDE
+    name = _normalize(model)
+    if re.fullmatch(r"galaxys\d+", name):
+        terms = ["울트라", "플러스", "+", "엣지", "ultra", "plus", "edge", "fe"]
+    elif match := re.fullmatch(r"iphone(\d+)", name):
+        terms = ["프로", "플러스", "맥스", "미니", "pro", "plus", "max", "mini", match[1] + "e", "에어", "air"]
+    elif re.fullmatch(r"iphone\d+pro", name):
+        terms = ["맥스", "max", "프로맥스"]
+    elif re.fullmatch(r"galaxy(zfold|tabs)\d+", name):
+        terms = ["울트라", "ultra", "플러스", "plus", "+", "fe"]
+    elif re.fullmatch(r"rtx\d{4}", name):
+        terms = ["ti", "super", "슈퍼", "수퍼", "티아이"]
+    elif name == "rtx4070ti":
+        terms = ["super", "슈퍼", "수퍼"]
+    elif re.fullmatch(r"rx\d{4}", name):
+        terms = ["xt", "엑스티"]
+    else:
+        terms = {
+            "galaxywatchultra": ["울트라2", "ultra2", "2세대"],
+            "airpodsmax": ["맥스2", "max2", "2세대"],
+            "rogallyx": ["xbox", "엑스박스", "엑박"],
+        }.get(name)
+    return terms + ACCESSORY_EXCLUDE if terms else None
+
 
 SPECS = [
     ("Galaxy S22 Ultra", "갤럭시 S22 울트라", 150_000, ["갤럭시 s22 울트라"]),
@@ -218,37 +219,34 @@ CHART_ONLY_SEARCH_WORDS = {
 }
 
 
+def query_words() -> dict[str, str]:
+    queries = json.loads((ROOT / "config/search-queries.json").read_text())["queries"]
+    return {q["model"]: q["search_word"] for q in queries}
+
+
 def chart_only_specs() -> list[tuple[str, str, int, list[str]]]:
     from normalize_mcp_refresh import minimum_price
 
     catalog = json.loads((ROOT / "data" / "catalog" / "products.json").read_text())["products"]
     first_product = {}
     for product in catalog:
-        first_product.setdefault(product["model"], product)
+        if product.get("active", True):
+            first_product.setdefault(product["model"], product)
     known = {spec[0] for spec in SPECS}
     return [
         (model, word, minimum_price(first_product[model]), [])
-        for model, word in CHART_ONLY_SEARCH_WORDS.items()
-        if model not in known
+        for model, word in (query_words() | CHART_ONLY_SEARCH_WORDS).items()
+        if model not in known and model in first_product
     ]
 
 
 def fetch_prices(search_word: str) -> list[int]:
-    body = json.dumps(
-        {
-            "searchWord": search_word,
-            "productPriceSize": 1,
-            "dateRange": WINDOW_DAYS,
-            "priceType": 1,
-        }
-    ).encode()
-    request = urllib.request.Request(
-        API_URL, data=body, headers={"Content-Type": "application/json"}
-    )
-    with urllib.request.urlopen(request, timeout=20) as response:
-        payload = json.load(response)
+    payload = request_json(API_URL, {
+        "searchWord": search_word, "productPriceSize": 1, "dateRange": WINDOW_DAYS, "priceType": 1,
+    })
     prices: list[int] = []
-    for point in (payload.get("data", {}).get("productPrice") or {}).get("scatterPrices", []):
+    chart = payload["data"]["productPrice"]
+    for point in chart["scatterPrices"] if chart else []:
         for price_count in point.get("priceCounts", []):
             prices.extend([int(price_count["price"])] * int(price_count["count"]))
     return prices
@@ -262,28 +260,13 @@ def fetch_listing_prices(search_word: str, minimum: int, excludes: list[str]) ->
     prices: list[int] = []
     seen: set[int] = set()
     for page in range(LISTING_MAX_PAGES):
-        body = json.dumps(
-            {
-                "searchWord": search_word,
-                "sort": "RECENT_SORT",
-                "saleYn": "SALE_Y",
-                "page": page,
-                "priceFilter": {"minPrice": minimum},
-            }
-        ).encode()
-        request = urllib.request.Request(
-            JOONGNA_SEARCH_URL,
-            data=body,
-            headers={"Content-Type": "application/json", "User-Agent": LISTING_USER_AGENT},
-        )
-        try:
-            with urllib.request.urlopen(request, timeout=20) as response:
-                payload = json.load(response)
-        except (urllib.error.URLError, TimeoutError, json.JSONDecodeError):
-            break
+        payload = request_json(JOONGNA_SEARCH_URL, {
+            "searchWord": search_word, "sort": "RECENT_SORT", "saleYn": "SALE_Y",
+            "page": page, "priceFilter": {"minPrice": minimum},
+        })
         items = [
             item
-            for item in (payload.get("data") or {}).get("items") or []
+            for item in payload["data"]["items"] or []
             if item.get("seq") and item.get("sortDate")
         ]
         if not items:
@@ -299,7 +282,7 @@ def fetch_listing_prices(search_word: str, minimum: int, excludes: list[str]) ->
             if sorted_at < cutoff:
                 reached_cutoff = True
                 continue
-            if item["seq"] in seen:
+            if item.get("state") != JOONGNA_SOLD or item["seq"] in seen:
                 continue
             seen.add(item["seq"])
             price = int(item.get("price") or 0)
@@ -308,7 +291,8 @@ def fetch_listing_prices(search_word: str, minimum: int, excludes: list[str]) ->
             title = _normalize(item.get("title") or "")
             if needle not in title:
                 continue
-            if any(term in title for term in blocked):
+            # Ti는 edition 등 일반 영단어 안에도 있으므로 모델 번호 바로 뒤만 본다.
+            if any((needle + term in title if term == "ti" else term in title) for term in blocked):
                 continue
             prices.append(price)
         if reached_cutoff:
@@ -334,7 +318,8 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="중고나라 판매가 차트로 최근 3개월 평균 갱신")
     parser.add_argument("--model", action="append", help="갱신할 모델. 생략하면 전체")
     args = parser.parse_args()
-    all_specs = SPECS + chart_only_specs()
+    words = query_words()
+    all_specs = [spec for spec in SPECS if spec[0] in words] + chart_only_specs()
     specs = [spec for spec in all_specs if not args.model or spec[0] in args.model]
     unknown = set(args.model or []) - {spec[0] for spec in all_specs}
     if unknown:
@@ -348,8 +333,13 @@ def main() -> None:
             raw = fetch_listing_prices(search_word, minimum, excludes)
         else:
             raw = fetch_prices(search_word)
+            for fallback in (words.get(model), CHART_ALIASES.get(model)):
+                if not raw and fallback and _normalize(fallback) != _normalize(search_word):
+                    search_word = fallback
+                    raw = fetch_prices(search_word)
         samples = comparable_prices(raw, minimum)
         average = round(sum(samples) / len(samples)) if samples else None
+        maximum = alert_max_price(average) if average and alert_keywords else 0
         rows.append(
             {
                 "model": model,
@@ -360,10 +350,15 @@ def main() -> None:
                 "raw_sample_size": len(raw),
                 "sample_size": len(samples),
                 "average_price_krw": average,
-                "alert_max_price_krw": alert_max_price(average) if average and alert_keywords else None,
+                "alert_max_price_krw": maximum if maximum >= 100_000 else None,
                 "alert_keywords": alert_keywords,
             }
         )
+    # 모든 페이지가 성공한 뒤에만 쓰므로 실패해도 기존 파일은 그대로 남는다.
+    if args.model and output.exists():
+        merged = {row["model"]: row for row in json.loads(output.read_text())["rows"]}
+        merged.update({row["model"]: row for row in rows})
+        rows = list(merged.values())
     payload = {
         "schema_version": 1,
         "fetched_at": fetched_at.isoformat(timespec="seconds"),
@@ -373,7 +368,7 @@ def main() -> None:
     }
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n")
-    print(f"wrote {output.relative_to(ROOT)} ({len(rows)} models)")
+    print(f"wrote {output.name} ({len(rows)} models)")
 
 
 if __name__ == "__main__":

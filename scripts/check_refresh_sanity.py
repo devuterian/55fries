@@ -16,6 +16,8 @@ def counts(path: Path) -> dict[str, int]:
     listings = json.loads(path.read_text())["listings"]
     return {
         "매물": len(listings),
+        "중고나라": sum(item.get("marketplace") == "joongna" for item in listings),
+        "번개장터": sum(item.get("marketplace") == "bunjang" for item in listings),
         "판매중": sum(1 for item in listings if item["state"] == "active"),
         "판매완료": sum(1 for item in listings if item["state"] == "sold"),
         "모델": len({item["model"] for item in listings}),
@@ -24,15 +26,19 @@ def counts(path: Path) -> dict[str, int]:
 
 def check(imports_dir: Path = IMPORTS_DIR, max_drop: float = MAX_DROP_RATIO) -> list[str]:
     files = sorted(imports_dir.glob("auto-*.json"))
-    if len(files) < 2:
-        return []
-    today, before = counts(files[-1]), counts(files[-2])
+    today, before = (counts(files[-1]), counts(files[-2])) if len(files) >= 2 else ({}, {})
+    averages = sorted((imports_dir.parent / "aggregates").glob("sold-averages-*.json"))
+    if len(averages) >= 2:
+        for metrics, path in zip((today, before), reversed(averages[-2:])):
+            rows = json.loads(path.read_text())["rows"]
+            metrics["유효 평균 모델"] = len({row["model"] for row in rows
+                                           if row["sample_size"] and row["average_price_krw"]})
     problems = []
     for key, old in before.items():
         new = today[key]
         if old and new < old * (1 - max_drop):
             problems.append(f"{key} {old}건에서 {new}건으로 {round((1 - new / old) * 100)}% 줄었습니다")
-    print(f"수집 점검: {files[-1].name} {today} / 직전 {files[-2].name} {before}")
+    print(f"수집 점검: {today} / 직전 {before}")
     return problems
 
 

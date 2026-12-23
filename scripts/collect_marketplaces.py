@@ -10,6 +10,7 @@ import time
 import urllib.error
 import urllib.parse
 import urllib.request
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -32,47 +33,44 @@ FAILURE_RATIO_LIMIT = 0.5
 SEARCH_MIN_PRICE_KRW = 100_000
 
 
+def _request(request: urllib.request.Request, attempts: int, *, text: bool = False):
+    for attempt in range(attempts):
+        try:
+            with urllib.request.urlopen(request, timeout=20) as response:
+                return response.read().decode("utf-8", "replace") if text else json.load(response)
+        except urllib.error.HTTPError as error:
+            error.close()
+            # 상세 HTML의 403은 DetailFetcher가 마켓 전체를 쉬게 한 뒤 재시도한다.
+            if not (error.code == 429 or (error.code == 403 and not text) or 500 <= error.code < 600):
+                raise
+            if attempt == attempts - 1:
+                raise
+        except OSError:
+            if attempt == attempts - 1:
+                raise
+        time.sleep(2 ** attempt * 2)
+    raise ValueError("요청 횟수는 1 이상이어야 합니다")
+
+
 def request_json(url: str, body: dict | None = None, attempts: int = 3) -> dict:
     data = json.dumps(body).encode() if body is not None else None
     headers = {"User-Agent": USER_AGENT, "Accept": "application/json"}
     if data is not None:
         headers["Content-Type"] = "application/json"
-    for attempt in range(attempts):
-        try:
-            request = urllib.request.Request(url, data=data, headers=headers)
-            with urllib.request.urlopen(request, timeout=20) as response:
-                return json.load(response)
-        except (urllib.error.URLError, TimeoutError, json.JSONDecodeError):
-            if attempt == attempts - 1:
-                raise
-            time.sleep(2 ** attempt * 2)
-    raise AssertionError("unreachable")
+    return _request(urllib.request.Request(url, data=data, headers=headers), attempts)
 
 
 def request_text(url: str, attempts: int = 3) -> str:
-    for attempt in range(attempts):
-        try:
-            request = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
-            with urllib.request.urlopen(request, timeout=20) as response:
-                return response.read().decode("utf-8", "replace")
-        except urllib.error.HTTPError as error:
-            # 403(요청 과다 차단)·404는 바로 다시 불러도 소용없으니 호출한 쪽이 쉬었다가 판단한다.
-            if error.code in (403, 404) or attempt == attempts - 1:
-                raise
-            time.sleep(2 ** attempt * 2)
-        except (urllib.error.URLError, TimeoutError):
-            if attempt == attempts - 1:
-                raise
-            time.sleep(2 ** attempt * 2)
-    raise AssertionError("unreachable")
+    return _request(urllib.request.Request(url, headers={"User-Agent": USER_AGENT}), attempts, text=True)
 
 
-def bunjang_description(pid: str) -> str:
+def bunjang_description(pid: str) -> str | None:
     payload = request_json(BUNJANG_DETAIL_URL.format(pid=urllib.parse.quote(str(pid))))
-    return (((payload.get("data") or {}).get("product") or {}).get("description")) or ""
+    value = ((payload.get("data") or {}).get("product") or {}).get("description")
+    return value if isinstance(value, str) else None
 
 
-def joongna_description_from_html(html: str) -> str:
+def joongna_description_from_html(html: str) -> str | None:
     """중고나라는 상세 API가 없어 상품 페이지에 실린 Next.js 데이터에서 본문을 꺼낸다."""
     chunks = []
     for match in re.finditer(r"self\.__next_f\.push\((\[.*?\])\)</script>", html, re.DOTALL):
@@ -85,7 +83,7 @@ def joongna_description_from_html(html: str) -> str:
     payload = "".join(chunks)
     found = re.search(r'"productDescription":("(?:[^"\\]|\\.)*")', payload)
     if not found:
-        return ""
+        return None
     value = json.loads(found.group(1))
     reference = re.fullmatch(r"\$([0-9a-f]+)", value)
     if not reference:
@@ -94,13 +92,21 @@ def joongna_description_from_html(html: str) -> str:
     data = payload.encode()
     header = re.search(rb"(?:^|\n)" + reference.group(1).encode() + rb":T([0-9a-f]+),", data)
     if not header:
-        return ""
+        return None
     start = header.end()
-    return data[start:start + int(header.group(1), 16)].decode("utf-8", "replace")
+    end = start + int(header.group(1), 16)
+    try:
+        return data[start:end].decode("utf-8") if end <= len(data) else None
+    except UnicodeDecodeError:
+        return None
 
 
-def joongna_description(seq: str) -> str:
+def joongna_description(seq: str) -> str | None:
     return joongna_description_from_html(request_text(JOONGNA_PRODUCT_URL.format(seq=urllib.parse.quote(str(seq)))))
+
+
+def timestamp() -> str:
+    return datetime.now(timezone.utc).isoformat(timespec="milliseconds").replace("+00:00", "Z")
 
 
 def joongna_time(value: str) -> datetime:
@@ -121,7 +127,7 @@ def joongna_item(item: dict) -> dict:
 
 
 def collect_joongna(search_word: str, cutoff: datetime, max_pages: int, min_price: int = SEARCH_MIN_PRICE_KRW) -> dict:
-    fetched_at = datetime.now(timezone.utc).isoformat(timespec="milliseconds").replace("+00:00", "Z")
+    started_at = timestamp()
     available: list[dict] = []
     sold: list[dict] = []
     seen: set[int] = set()
@@ -134,7 +140,9 @@ def collect_joongna(search_word: str, cutoff: datetime, max_pages: int, min_pric
                 "priceFilter": {"minPrice": min_price},
             },
         )
-        data = payload.get("data") or {}
+        data = payload["data"]
+        if "items" not in data:
+            raise ValueError("중고나라 검색 결과 누락")
         total = data.get("totalSize", total)
         items = [item for item in data.get("items") or [] if item.get("seq") and item.get("sortDate")]
         if not items:
@@ -153,7 +161,8 @@ def collect_joongna(search_word: str, cutoff: datetime, max_pages: int, min_pric
     return {
         "search_word": search_word,
         "source_url": "https://web.joongna.com/search/" + urllib.parse.quote(search_word),
-        "fetched_at": fetched_at,
+        "started_at": started_at,
+        "fetched_at": timestamp(),
         "total_count": total,
         "available_listings": available,
         "sold_price_history": {
@@ -176,7 +185,7 @@ def bunjang_time(value: str) -> datetime:
 
 
 def collect_bunjang(search_word: str, cutoff: datetime, max_pages: int, min_price: int = SEARCH_MIN_PRICE_KRW) -> dict:
-    fetched_at = datetime.now(timezone.utc).isoformat(timespec="milliseconds").replace("+00:00", "Z")
+    started_at = timestamp()
     listings: list[dict] = []
     seen: set[int] = set()
     cursor = None
@@ -189,9 +198,9 @@ def collect_bunjang(search_word: str, cutoff: datetime, max_pages: int, min_pric
         if cursor:
             params["cursor"] = cursor
         payload = request_json(BUNJANG_SEARCH_URL + "?" + urllib.parse.urlencode(params))
-        response = (((payload.get("data") or {}).get("responses") or {}).get("mainGrid") or {}).get(
-            "searchResponse"
-        ) or {}
+        response = payload["data"]["responses"]["mainGrid"]["searchResponse"]
+        if "data" not in response:
+            raise ValueError("번개장터 검색 결과 누락")
         total = response.get("totalCount", total)
         items = [
             item for item in response.get("data") or []
@@ -220,7 +229,8 @@ def collect_bunjang(search_word: str, cutoff: datetime, max_pages: int, min_pric
     return {
         "search_word": search_word,
         "source_url": "https://m.bunjang.co.kr/search/products?q=" + urllib.parse.quote(search_word),
-        "fetched_at": fetched_at,
+        "started_at": started_at,
+        "fetched_at": timestamp(),
         "total_count": total,
         "listings": listings,
     }
@@ -231,33 +241,41 @@ def collect(
 ) -> tuple[dict, list[str]]:
     started = datetime.now(timezone.utc)
     cutoff = started - timedelta(days=days)
-    results = []
-    failures = []
-    for index, query in enumerate(queries, 1):
-        model, word = query["model"], query["search_word"]
-        entry = {"model": model, "joongna": {}, "bunjang": {}}
-        for marketplace, collector, pages in (
-            ("joongna", collect_joongna, joongna_pages),
-            ("bunjang", collect_bunjang, bunjang_pages),
-        ):
+
+    def market(marketplace, collector, pages):
+        results, failures = [], []
+        for index, query in enumerate(queries, 1):
+            model, word = query["model"], query["search_word"]
             try:
-                entry[marketplace] = collector(word, cutoff, pages, query.get("min_price_krw", SEARCH_MIN_PRICE_KRW))
-            except Exception as error:  # 한 모델 실패가 전체 수집을 멈추지 않게 기록만 한다
-                failures.append(f"{model} / {marketplace}: {error}")
-                entry[marketplace] = {"search_word": word, "error": str(error)}
+                result = collector(word, cutoff, pages, query.get("min_price_krw", SEARCH_MIN_PRICE_KRW))
+            except Exception as error:
+                reason = type(error).__name__
+                if isinstance(error, urllib.error.HTTPError):
+                    error.close()
+                    reason = f"HTTP {error.code}"
+                failures.append(f"{model} / {marketplace}: {reason}")
+                result = {"search_word": word, "error": reason}
+            results.append(result)
+            count = len(result.get("available_listings") or result.get("listings") or [])
+            print(f"[{index}/{len(queries)}] {model} / {marketplace}: {count}건", flush=True)
             time.sleep(REQUEST_DELAY_SECONDS)
-        joongna = entry["joongna"]
-        print(
-            f"[{index}/{len(queries)}] {model}: 중고나라 판매중 {len(joongna.get('available_listings') or [])}"
-            f" · 판매완료 {len((joongna.get('sold_price_history') or {}).get('listings') or [])}"
-            f" · 번개장터 {len(entry['bunjang'].get('listings') or [])}",
-            flush=True,
-        )
-        results.append(entry)
+        return results, failures
+
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        joongna = pool.submit(market, "joongna", collect_joongna, joongna_pages)
+        bunjang = pool.submit(market, "bunjang", collect_bunjang, bunjang_pages)
+        j, j_errors = joongna.result()
+        b, b_errors = bunjang.result()
+    failures = j_errors + b_errors
+    results = [{"model": q["model"], "joongna": left, "bunjang": right}
+               for q, left, right in zip(queries, j, b, strict=True)]
+    collected_at = timestamp()
     raw = {
         "schema_version": 1,
         "run_id": run_id,
-        "fetched_at": started.isoformat(timespec="milliseconds").replace("+00:00", "Z"),
+        "fetched_at": collected_at,
+        # 원본 스키마는 추가 필드를 허용하지 않아 회차 시각은 notes에 함께 남긴다.
+        "notes": f"started_at={started.isoformat()}; collected_at={collected_at}",
         "queries": results,
     }
     return raw, failures
@@ -282,7 +300,7 @@ def main() -> None:
     args.output.write_text(json.dumps(raw, ensure_ascii=False, separators=(",", ":")) + "\n")
     for failure in failures:
         print(f"수집 실패: {failure}", file=sys.stderr)
-    if len(failures) > len(queries) * 2 * FAILURE_RATIO_LIMIT:
+    if len(failures) >= len(queries) * 2 * FAILURE_RATIO_LIMIT:
         raise SystemExit(f"수집 실패가 너무 많습니다: {len(failures)}건")
 
 

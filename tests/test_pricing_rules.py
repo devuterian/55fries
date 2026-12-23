@@ -1,7 +1,11 @@
+import json
 import tempfile
 import unittest
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
+from unittest.mock import patch
+
+from scripts import manage_db
 
 from scripts.manage_db import build_site, compute_price_guide, connect, display_rows, ingest_payload, migrate
 
@@ -40,6 +44,80 @@ class PricingRulesTest(unittest.TestCase):
             "safe_trade_count": count,
             "source_url": f"https://web.joongna.com/user/{seller}",
         }
+
+    def test_inactive_product_retains_history_but_is_not_exported(self):
+        catalog = Path(self.temp.name) / "products.json"
+        catalog.write_text(json.dumps({"products": [
+            {"brand": "Test", "model": "Hidden", "variant": "Body", "active": False},
+            {"brand": "Test", "model": "Visible", "variant": "Body"},
+        ]}))
+        with patch.object(manage_db, "CATALOG_PATH", catalog):
+            manage_db.sync_catalog(self.connection)
+            self.assertEqual(self.connection.execute("SELECT count(*) FROM products").fetchone()[0], 2)
+            ingest_payload(self.connection, {
+                "run_id": "history", "fetched_at": self.as_of.isoformat(),
+                "listings": [self.listing("hidden", 100, 1, None, model="Hidden")],
+            })
+            self.assertEqual(self.connection.execute("PRAGMA foreign_key_check").fetchall(), [])
+            compute_price_guide(self.connection, self.as_of.isoformat())
+            output = Path(self.temp.name) / "dist"
+            build_site(self.connection, output)
+            rows = json.loads((output / "data.json").read_text())["rows"]
+            self.assertEqual([row["model"] for row in rows], ["Visible"])
+            self.assertNotIn('"model":"Hidden"', (output / "index.html").read_text())
+
+    def test_only_latest_average_at_snapshot_is_used(self):
+        directory = Path(self.temp.name)
+        for day, price in [(18, 100), (20, 200), (21, 300)]:
+            (directory / f"sold-averages-2026-09-{day}.json").write_text(json.dumps({"rows": [
+                {"model": "Test Camera", "average_price_krw": price, "sample_size": day},
+            ]}))
+        ingest_payload(self.connection, {
+            "run_id": "averages", "fetched_at": self.as_of.isoformat(),
+            "listings": [self.listing("current", 200, 1, None)],
+        })
+        with patch.object(manage_db, "SOLD_AVERAGES_DIR", directory):
+            run = compute_price_guide(self.connection, self.as_of.isoformat())
+        row = display_rows(self.connection, run)[0]
+        self.assertEqual((row["avg3"], row["n3"]), (200, 20))
+
+    def test_auto_titles_and_floor_filter_current_and_historical_sold(self):
+        self.as_of += timedelta(days=10)
+        sold = [self.listing(key, price, 4, None, state="sold", sold_age_days=4)
+                for key, price in [("bad", 210000), ("low", 1000), ("good", 300000)]]
+        ingest_payload(self.connection, {
+            "run_id": "past", "fetched_at": (self.as_of - timedelta(days=2)).isoformat(),
+            "listings": sold + [self.listing("stale", 250000, 3, None)],
+            "seller_safety_checks": [self.safety("seller", 1)],
+        }, "data/imports/auto-2026-09-28.json", sold_only=True)
+        self.assertEqual(self.connection.execute("SELECT count(*) FROM listing_observations").fetchone()[0], 3)
+        ingest_payload(self.connection, {
+            "run_id": "current", "fetched_at": self.as_of.isoformat(),
+            "listings": [self.listing("bad-active", 200000, 1, None), self.listing("ok", 290000, 1, "seller")],
+        }, "auto-2026-09-30.json")
+        with patch.object(manage_db.normalize_mcp_refresh, "is_title_valid_for_catalog_item",
+                          side_effect=lambda model, variant, title: "bad" not in title, create=True):
+            run = compute_price_guide(self.connection, self.as_of.isoformat())
+        row = display_rows(self.connection, run)[0]
+        self.assertEqual((row["current"], row["safe"]), (290000, 290000))
+        self.assertEqual((row["low6"], row["avg3"], row["n3"]), (300000, 300000, 1))
+
+    def test_bootstrap_defaults_to_latest_with_full_history_opt_in(self):
+        root = Path(self.temp.name)
+        imports = root / "data" / "imports"
+        imports.mkdir(parents=True)
+        for day in (21, 22):
+            stamp = self.as_of.replace(day=day).isoformat()
+            (imports / f"auto-2026-09-{day}.json").write_text(json.dumps({
+                "run_id": f"day-{day}", "fetched_at": stamp,
+                "listings": [self.listing(str(day), 220000, 1, None)],
+            }))
+        with patch.object(manage_db, "ROOT", root), patch.object(manage_db, "import_legacy"):
+            for all_snapshots, count in [(False, 1), (True, 2), (False, 1)]:
+                manage_db.bootstrap(self.connection, all_snapshots)
+                self.assertEqual(self.connection.execute("SELECT count(*) FROM pricing_runs").fetchone()[0], count)
+                self.assertEqual(self.connection.execute("SELECT count(*) FROM listing_observations").fetchone()[0], count)
+                self.assertEqual(manage_db.latest_run(self.connection)["id"], "day-22")
 
     def test_25_day_cutoff_and_safe_column(self):
         payload = {

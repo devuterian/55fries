@@ -419,7 +419,8 @@
       "id": "product_29b9d6616da2edccc20c",
       "brand": "Apple",
       "model": "iPhone 17 Plus",
-      "variant": "모델 확인 필요"
+      "variant": "모델 확인 필요",
+      "active": false
     },
     {
       "id": "product_0eeaf60fce43539cc8f6",
@@ -2303,13 +2304,15 @@
       "id": "product_bdf1ceaeda13d34e6043",
       "brand": "Samsung",
       "model": "Galaxy Tab S10",
-      "variant": "기본"
+      "variant": "기본",
+      "active": false
     },
     {
       "id": "product_e4a6bad8a3a8f983b425",
       "brand": "Samsung",
       "model": "Galaxy Tab S10",
-      "variant": "고장·파손"
+      "variant": "고장·파손",
+      "active": false
     },
     {
       "id": "product_aa9446d5f83ab9ad33d5",
@@ -2507,6 +2510,1062 @@
       "id": "product_59aa24bcbf27408d7953",
       "brand": "NVIDIA",
       "model": "RTX 5070 Ti",
+      "variant": "고장·파손"
+    },
+    {
+      "id": "product_e5a47527c3fcd09dd381",
+      "brand": "Apple",
+      "model": "iPhone 18 Pro",
+      "variant": "256GB"
+    },
+    {
+      "id": "product_38b382b2cceeccad4a22",
+      "brand": "Apple",
+      "model": "iPhone 18 Pro",
+      "variant": "512GB"
+    },
+    {
+      "id": "product_e34fa4385b72c0712167",
+      "brand": "Apple",
+      "model": "iPhone 18 Pro",
+      "variant": "1TB"
+    },
+    {
+      "id": "product_736a443697093ba96c3e",
+      "brand": "Apple",
+      "model": "iPhone 18 Pro",
+      "variant": "2TB"
+    },
+    {
+      "id": "product_d4de7b4e4d8886562829",
+      "brand": "Apple",
+      "model": "iPhone 18 Pro",
+      "variant": "용량 미확인"
+    },
+    {
+      "id": "product_7fb1248199c29a55a6b6",
+      "brand": "Apple",
+      "model": "iPhone 18 Pro",
+      "variant": "고장·파손"
+    },
+    {
+      "id": "product_6a1ae9d289c3b3cd815d",
+      "brand": "Apple",
+      "model": "iPhone 18 Pro Max",
+      "variant": "256GB"
+    },
+    {
+      "id": "product_78b887c0cb29595bd1e3",
+      "brand": "Apple",
+      "model": "iPhone 18 Pro Max",
+      "variant": "512GB"
+    },
+    {
+      "id": "product_afa9ef61aa6feafc2ce7",
+      "brand": "Apple",
+      "model": "iPhone 18 Pro Max",
+      "variant": "1TB"
+    },
+    {
+      "id": "product_44abea26f1111e7f5a72",
+      "brand": "Apple",
+      "model": "iPhone 18 Pro Max",
+      "variant": "2TB"
+    },
+    {
+      "id": "product_750827780ba4764fbd3c",
+      "brand": "Apple",
+      "model": "iPhone 18 Pro Max",
+      "variant": "용량 미확인"
+    },
+    {
+      "id": "product_fab13e410295f87303ef",
+      "brand": "Apple",
+      "model": "iPhone 18 Pro Max",
+      "variant": "고장·파손"
+    },
+    {
+      "id": "product_5d16077054180798fbf7",
+      "brand": "Apple",
+      "model": "iPhone Duo",
+      "variant": "256GB"
+    },
+    {
+      "id": "product_c0480050a070cabdd957",
+      "brand": "Apple",
+      "model": "iPhone Duo",
+      "variant": "512GB"
+    },
+    {
+      "id": "product_4df60a3072e67783965e",
+      "brand": "Apple",
+      "model": "iPhone Duo",
+      "variant": "1TB"
+    },
+    {
+      "id": "product_9b30168b804bac87a86d",
+      "brand": "Apple",
+      "model": "iPhone Duo",
+      "variant": "2TB"
+    },
+    {
+      "id": "product_3c0238b24eee3d3776a9",
+      "brand": "Apple",
+      "model": "iPhone Duo",
+      "variant": "용량 미확인"
+    },
+    {
+      "id": "product_6d34bd1038a8e9a10268",
+      "brand": "Apple",
+      "model": "iPhone Duo",
+      "variant": "고장·파손"
+    },
+    {
+      "id": "product_075e5140457bb62ba2f6",
+      "brand": "Apple",
+      "model": "iPhone 17e",
+      "variant": "256GB"
+    },
+    {
+      "id": "product_ae419c750ce335775765",
+      "brand": "Apple",
+      "model": "iPhone 17e",
+      "variant": "512GB"
+    },
+    {
+      "id": "product_c8d2e40eeb75eaf75d06",
+      "brand": "Apple",
+      "model": "iPhone 17e",
+      "variant": "용량 미확인"
+    },
+    {
+      "id": "product_f93598635645beafb73b",
+      "brand": "Apple",
+      "model": "iPhone 17e",
+      "variant": "고장·파손"
+    },
+    {
+      "id": "product_42e370176257fb9c1be3",
+      "brand": "Apple",
+      "model": "iPhone 13 mini",
+      "variant": "128GB"
+    },
+    {
+      "id": "product_73299f967a743c28461b",
+      "brand": "Apple",
+      "model": "iPhone 13 mini",
+      "variant": "256GB"
+    },
+    {
+      "id": "product_47f13e9c0f37cda99928",
+      "brand": "Apple",
+      "model": "iPhone 13 mini",
+      "variant": "512GB"
+    },
+    {
+      "id": "product_26d5d7087af616872744",
+      "brand": "Apple",
+      "model": "iPhone 13 mini",
+      "variant": "용량 미확인"
+    },
+    {
+      "id": "product_790d476b3d449259db01",
+      "brand": "Apple",
+      "model": "iPhone 13 mini",
+      "variant": "고장·파손"
+    },
+    {
+      "id": "product_936d8d43846f40872fd2",
+      "brand": "Apple",
+      "model": "iPhone 13 Pro Max",
+      "variant": "128GB"
+    },
+    {
+      "id": "product_650eb797e87a5412827b",
+      "brand": "Apple",
+      "model": "iPhone 13 Pro Max",
+      "variant": "256GB"
+    },
+    {
+      "id": "product_4647380059a5b44fd88a",
+      "brand": "Apple",
+      "model": "iPhone 13 Pro Max",
+      "variant": "512GB"
+    },
+    {
+      "id": "product_6f4397e8a514b0d2302e",
+      "brand": "Apple",
+      "model": "iPhone 13 Pro Max",
+      "variant": "1TB"
+    },
+    {
+      "id": "product_3fa0b84df7b90e64ac1a",
+      "brand": "Apple",
+      "model": "iPhone 13 Pro Max",
+      "variant": "용량 미확인"
+    },
+    {
+      "id": "product_99a80cea7e6c1988451d",
+      "brand": "Apple",
+      "model": "iPhone 13 Pro Max",
+      "variant": "고장·파손"
+    },
+    {
+      "id": "product_bd6556f5d6bba2957b2c",
+      "brand": "Apple",
+      "model": "iPhone 14",
+      "variant": "128GB"
+    },
+    {
+      "id": "product_ea2e428a825480b45a8d",
+      "brand": "Apple",
+      "model": "iPhone 14",
+      "variant": "256GB"
+    },
+    {
+      "id": "product_c4548be162d9db8d9764",
+      "brand": "Apple",
+      "model": "iPhone 14",
+      "variant": "512GB"
+    },
+    {
+      "id": "product_f3dcae0ca6e09da8a4c9",
+      "brand": "Apple",
+      "model": "iPhone 14",
+      "variant": "용량 미확인"
+    },
+    {
+      "id": "product_4c2c54a8b2de1c3999e2",
+      "brand": "Apple",
+      "model": "iPhone 14",
+      "variant": "고장·파손"
+    },
+    {
+      "id": "product_24aa9e46b1a3fac19a4b",
+      "brand": "Samsung",
+      "model": "Galaxy Z Fold8",
+      "variant": "256GB"
+    },
+    {
+      "id": "product_5c92bc018443adbb7977",
+      "brand": "Samsung",
+      "model": "Galaxy Z Fold8",
+      "variant": "512GB"
+    },
+    {
+      "id": "product_0e0e95690a18f3ffe4e7",
+      "brand": "Samsung",
+      "model": "Galaxy Z Fold8",
+      "variant": "1TB"
+    },
+    {
+      "id": "product_ecaaa97e495d8675f6a8",
+      "brand": "Samsung",
+      "model": "Galaxy Z Fold8",
+      "variant": "용량 미확인"
+    },
+    {
+      "id": "product_85e945a43a286f238779",
+      "brand": "Samsung",
+      "model": "Galaxy Z Fold8",
+      "variant": "고장·파손"
+    },
+    {
+      "id": "product_6de2d7ca8ff1ff6d480a",
+      "brand": "Samsung",
+      "model": "Galaxy Z Fold8 Ultra",
+      "variant": "256GB"
+    },
+    {
+      "id": "product_cc9112289d7ab647668d",
+      "brand": "Samsung",
+      "model": "Galaxy Z Fold8 Ultra",
+      "variant": "512GB"
+    },
+    {
+      "id": "product_443bfe5ac40bfd955198",
+      "brand": "Samsung",
+      "model": "Galaxy Z Fold8 Ultra",
+      "variant": "1TB"
+    },
+    {
+      "id": "product_279bfdbfa00a99d28b68",
+      "brand": "Samsung",
+      "model": "Galaxy Z Fold8 Ultra",
+      "variant": "용량 미확인"
+    },
+    {
+      "id": "product_2972ed12cc48f8801649",
+      "brand": "Samsung",
+      "model": "Galaxy Z Fold8 Ultra",
+      "variant": "고장·파손"
+    },
+    {
+      "id": "product_e432e7f0230d954d3fbc",
+      "brand": "Samsung",
+      "model": "Galaxy Z Flip8",
+      "variant": "256GB"
+    },
+    {
+      "id": "product_f345b46b9a4073416571",
+      "brand": "Samsung",
+      "model": "Galaxy Z Flip8",
+      "variant": "512GB"
+    },
+    {
+      "id": "product_021d4159eb0b3abbdd64",
+      "brand": "Samsung",
+      "model": "Galaxy Z Flip8",
+      "variant": "용량 미확인"
+    },
+    {
+      "id": "product_9a25923c45733c2120c1",
+      "brand": "Samsung",
+      "model": "Galaxy Z Flip8",
+      "variant": "고장·파손"
+    },
+    {
+      "id": "product_c668c84ee5240ba48167",
+      "brand": "Apple",
+      "model": "iPad Pro M5",
+      "variant": "11인치"
+    },
+    {
+      "id": "product_9e62ddf97271074190e9",
+      "brand": "Apple",
+      "model": "iPad Pro M5",
+      "variant": "13인치"
+    },
+    {
+      "id": "product_ec0072912deba741b467",
+      "brand": "Apple",
+      "model": "iPad Pro M5",
+      "variant": "고장·파손"
+    },
+    {
+      "id": "product_81d2e66fb40a9f667944",
+      "brand": "Apple",
+      "model": "iPad Air M4",
+      "variant": "11인치"
+    },
+    {
+      "id": "product_03c4da9d66b96d69d88e",
+      "brand": "Apple",
+      "model": "iPad Air M4",
+      "variant": "13인치"
+    },
+    {
+      "id": "product_9af4582c3a7d64d36c58",
+      "brand": "Apple",
+      "model": "iPad Air M4",
+      "variant": "고장·파손"
+    },
+    {
+      "id": "product_9d9dca5c9bce8896c79b",
+      "brand": "Apple",
+      "model": "iPad A16",
+      "variant": "128GB"
+    },
+    {
+      "id": "product_5b2cd8545e812aedc38d",
+      "brand": "Apple",
+      "model": "iPad A16",
+      "variant": "256GB"
+    },
+    {
+      "id": "product_534f6f1d16346ccbe181",
+      "brand": "Apple",
+      "model": "iPad A16",
+      "variant": "512GB"
+    },
+    {
+      "id": "product_0567086d01a350163752",
+      "brand": "Apple",
+      "model": "iPad A16",
+      "variant": "용량 미확인"
+    },
+    {
+      "id": "product_918eba444d8690192af4",
+      "brand": "Apple",
+      "model": "iPad A16",
+      "variant": "고장·파손"
+    },
+    {
+      "id": "product_acce4bcb0ed1d93a241f",
+      "brand": "Apple",
+      "model": "iPad mini 8",
+      "variant": "128GB"
+    },
+    {
+      "id": "product_56bd0094846988e36a74",
+      "brand": "Apple",
+      "model": "iPad mini 8",
+      "variant": "256GB"
+    },
+    {
+      "id": "product_d5c3605e5feabda46459",
+      "brand": "Apple",
+      "model": "iPad mini 8",
+      "variant": "512GB"
+    },
+    {
+      "id": "product_947d7062dce68f1b247a",
+      "brand": "Apple",
+      "model": "iPad mini 8",
+      "variant": "용량 미확인"
+    },
+    {
+      "id": "product_a13b8ca581794835657f",
+      "brand": "Apple",
+      "model": "iPad mini 8",
+      "variant": "고장·파손"
+    },
+    {
+      "id": "product_d2873b7405e368c6602b",
+      "brand": "Samsung",
+      "model": "Galaxy Tab S11",
+      "variant": "128GB"
+    },
+    {
+      "id": "product_75f57df3455e29b7dc1a",
+      "brand": "Samsung",
+      "model": "Galaxy Tab S11",
+      "variant": "256GB"
+    },
+    {
+      "id": "product_a2b23182d3d4bacafbef",
+      "brand": "Samsung",
+      "model": "Galaxy Tab S11",
+      "variant": "512GB"
+    },
+    {
+      "id": "product_e0921d44c773d3b35e94",
+      "brand": "Samsung",
+      "model": "Galaxy Tab S11",
+      "variant": "용량 미확인"
+    },
+    {
+      "id": "product_86a62021828db8f22e1a",
+      "brand": "Samsung",
+      "model": "Galaxy Tab S11",
+      "variant": "고장·파손"
+    },
+    {
+      "id": "product_7a1a36a4e6cb0211c254",
+      "brand": "Samsung",
+      "model": "Galaxy Tab S11 Ultra",
+      "variant": "256GB"
+    },
+    {
+      "id": "product_0d7a0de3481e6bc2f803",
+      "brand": "Samsung",
+      "model": "Galaxy Tab S11 Ultra",
+      "variant": "512GB"
+    },
+    {
+      "id": "product_5f3b29b502b22f0eac3f",
+      "brand": "Samsung",
+      "model": "Galaxy Tab S11 Ultra",
+      "variant": "1TB"
+    },
+    {
+      "id": "product_986b9286813a672a0f1c",
+      "brand": "Samsung",
+      "model": "Galaxy Tab S11 Ultra",
+      "variant": "용량 미확인"
+    },
+    {
+      "id": "product_cd9a2b9f71044f34d515",
+      "brand": "Samsung",
+      "model": "Galaxy Tab S11 Ultra",
+      "variant": "고장·파손"
+    },
+    {
+      "id": "product_a3f51c62da98965ea637",
+      "brand": "Samsung",
+      "model": "Galaxy Tab S12 Ultra",
+      "variant": "256GB"
+    },
+    {
+      "id": "product_4111fbefaaa9b12c1d77",
+      "brand": "Samsung",
+      "model": "Galaxy Tab S12 Ultra",
+      "variant": "512GB"
+    },
+    {
+      "id": "product_9da0310d1bf46676a553",
+      "brand": "Samsung",
+      "model": "Galaxy Tab S12 Ultra",
+      "variant": "1TB"
+    },
+    {
+      "id": "product_79a24f4b31a1c3aa5bbe",
+      "brand": "Samsung",
+      "model": "Galaxy Tab S12 Ultra",
+      "variant": "용량 미확인"
+    },
+    {
+      "id": "product_e8ee1fddcdb5d3120d38",
+      "brand": "Samsung",
+      "model": "Galaxy Tab S12 Ultra",
+      "variant": "고장·파손"
+    },
+    {
+      "id": "product_02aabc4bd94bfeccc770",
+      "brand": "Samsung",
+      "model": "Galaxy Tab S10 FE",
+      "variant": "128GB"
+    },
+    {
+      "id": "product_1cbd07483750f34fda04",
+      "brand": "Samsung",
+      "model": "Galaxy Tab S10 FE",
+      "variant": "256GB"
+    },
+    {
+      "id": "product_ab54c07993a25dcc7a6b",
+      "brand": "Samsung",
+      "model": "Galaxy Tab S10 FE",
+      "variant": "용량 미확인"
+    },
+    {
+      "id": "product_00132a61a53425090912",
+      "brand": "Samsung",
+      "model": "Galaxy Tab S10 FE",
+      "variant": "고장·파손"
+    },
+    {
+      "id": "product_dd47da55d22931f112b6",
+      "brand": "Apple",
+      "model": "MacBook Air M5",
+      "variant": "13인치"
+    },
+    {
+      "id": "product_fbdf331993905eb25cba",
+      "brand": "Apple",
+      "model": "MacBook Air M5",
+      "variant": "15인치"
+    },
+    {
+      "id": "product_25292d92605bc132c634",
+      "brand": "Apple",
+      "model": "MacBook Air M5",
+      "variant": "고장·파손"
+    },
+    {
+      "id": "product_51f8692f88e499cef494",
+      "brand": "Apple",
+      "model": "MacBook Pro M5",
+      "variant": "14인치"
+    },
+    {
+      "id": "product_4b4100893828342c36fd",
+      "brand": "Apple",
+      "model": "MacBook Pro M5",
+      "variant": "16인치"
+    },
+    {
+      "id": "product_4e8b3b7bd15d1c86db6c",
+      "brand": "Apple",
+      "model": "MacBook Pro M5",
+      "variant": "고장·파손"
+    },
+    {
+      "id": "product_fae59e23c0375c1e1f9d",
+      "brand": "Apple",
+      "model": "MacBook Pro M4",
+      "variant": "14인치"
+    },
+    {
+      "id": "product_968709fd9d23b66c1a6c",
+      "brand": "Apple",
+      "model": "MacBook Pro M4",
+      "variant": "고장·파손"
+    },
+    {
+      "id": "product_1a6031d6803a6aa805c3",
+      "brand": "Apple",
+      "model": "MacBook Air M2",
+      "variant": "13인치"
+    },
+    {
+      "id": "product_82bc94d2da82aca3e587",
+      "brand": "Apple",
+      "model": "MacBook Air M2",
+      "variant": "15인치"
+    },
+    {
+      "id": "product_49999211728d5cb80dcc",
+      "brand": "Apple",
+      "model": "MacBook Air M2",
+      "variant": "고장·파손"
+    },
+    {
+      "id": "product_4803808cefbe04dda132",
+      "brand": "Apple",
+      "model": "MacBook Air M1",
+      "variant": "13인치"
+    },
+    {
+      "id": "product_b70d93e99bd6b20148ad",
+      "brand": "Apple",
+      "model": "MacBook Air M1",
+      "variant": "고장·파손"
+    },
+    {
+      "id": "product_0ede0202b1867ebdc0ec",
+      "brand": "Apple",
+      "model": "MacBook Neo",
+      "variant": "256GB"
+    },
+    {
+      "id": "product_00bf0c06457867845dca",
+      "brand": "Apple",
+      "model": "MacBook Neo",
+      "variant": "512GB"
+    },
+    {
+      "id": "product_401b4de0ba85c51c21aa",
+      "brand": "Apple",
+      "model": "MacBook Neo",
+      "variant": "용량 미확인"
+    },
+    {
+      "id": "product_e26c375f168da5bdd715",
+      "brand": "Apple",
+      "model": "MacBook Neo",
+      "variant": "고장·파손"
+    },
+    {
+      "id": "product_dc759fffdab286a82ab0",
+      "brand": "SONY",
+      "model": "Sony ZV-E10 II",
+      "variant": "바디"
+    },
+    {
+      "id": "product_8626051cab0b39d748dd",
+      "brand": "SONY",
+      "model": "Sony ZV-E10 II",
+      "variant": "고장·파손"
+    },
+    {
+      "id": "product_8040a140afd066ab6261",
+      "brand": "SONY",
+      "model": "Sony FX30",
+      "variant": "바디"
+    },
+    {
+      "id": "product_66c03e5447b1e3f5ce43",
+      "brand": "SONY",
+      "model": "Sony FX30",
+      "variant": "고장·파손"
+    },
+    {
+      "id": "product_80a9109ddb7430366ca9",
+      "brand": "Canon",
+      "model": "Canon EOS R50",
+      "variant": "바디"
+    },
+    {
+      "id": "product_d61ac066128cdc6b04bf",
+      "brand": "Canon",
+      "model": "Canon EOS R50",
+      "variant": "고장·파손"
+    },
+    {
+      "id": "product_bae0c7e15270229930eb",
+      "brand": "Insta360",
+      "model": "Insta360 X5",
+      "variant": "본체"
+    },
+    {
+      "id": "product_d73a3f8b1bc4b7fb29c0",
+      "brand": "Insta360",
+      "model": "Insta360 X5",
+      "variant": "고장·파손"
+    },
+    {
+      "id": "product_8b72a4cbd415b6bbdedf",
+      "brand": "Insta360",
+      "model": "Insta360 X4",
+      "variant": "본체"
+    },
+    {
+      "id": "product_845c2c0750d3af60c8d4",
+      "brand": "Insta360",
+      "model": "Insta360 X4",
+      "variant": "고장·파손"
+    },
+    {
+      "id": "product_fdb6b37aa9003e2d2016",
+      "brand": "Samsung",
+      "model": "Galaxy Buds4 Pro",
+      "variant": "완제품"
+    },
+    {
+      "id": "product_fcf5f0c9baecf74271a6",
+      "brand": "Samsung",
+      "model": "Galaxy Buds4 Pro",
+      "variant": "고장·파손"
+    },
+    {
+      "id": "product_8bf77692fa13af3f4a31",
+      "brand": "Samsung",
+      "model": "Galaxy Buds3 Pro",
+      "variant": "완제품"
+    },
+    {
+      "id": "product_46df27a4765d332f0229",
+      "brand": "Samsung",
+      "model": "Galaxy Buds3 Pro",
+      "variant": "고장·파손"
+    },
+    {
+      "id": "product_95569bc0d4aa803cfbf8",
+      "brand": "SONY",
+      "model": "Sony WF-1000XM6",
+      "variant": "완제품"
+    },
+    {
+      "id": "product_1f517a122d2d04acbfc6",
+      "brand": "SONY",
+      "model": "Sony WF-1000XM6",
+      "variant": "고장·파손"
+    },
+    {
+      "id": "product_1802a3b82226d7b91dcd",
+      "brand": "Apple",
+      "model": "AirPods Max 2",
+      "variant": "기본"
+    },
+    {
+      "id": "product_307840bbb17deb29f883",
+      "brand": "Apple",
+      "model": "AirPods Max 2",
+      "variant": "고장·파손"
+    },
+    {
+      "id": "product_f42be5be0e0c289506f6",
+      "brand": "Apple",
+      "model": "Apple Watch Series 12",
+      "variant": "42mm GPS"
+    },
+    {
+      "id": "product_d8031b661eeaf61b6d8d",
+      "brand": "Apple",
+      "model": "Apple Watch Series 12",
+      "variant": "46mm GPS"
+    },
+    {
+      "id": "product_3cd9c7b03c39e335058e",
+      "brand": "Apple",
+      "model": "Apple Watch Series 12",
+      "variant": "셀룰러"
+    },
+    {
+      "id": "product_6008618f5f40bc53a872",
+      "brand": "Apple",
+      "model": "Apple Watch Series 12",
+      "variant": "고장·파손"
+    },
+    {
+      "id": "product_40d56ece01f67cda4855",
+      "brand": "Apple",
+      "model": "Apple Watch Ultra 4",
+      "variant": "49mm"
+    },
+    {
+      "id": "product_c1df80d3affa60c1543f",
+      "brand": "Apple",
+      "model": "Apple Watch Ultra 4",
+      "variant": "고장·파손"
+    },
+    {
+      "id": "product_63b7c31513cd7d818034",
+      "brand": "Apple",
+      "model": "Apple Watch SE 3",
+      "variant": "40mm GPS"
+    },
+    {
+      "id": "product_76a62abac04de86ff20c",
+      "brand": "Apple",
+      "model": "Apple Watch SE 3",
+      "variant": "44mm GPS"
+    },
+    {
+      "id": "product_baf92c0b07935e50b1de",
+      "brand": "Apple",
+      "model": "Apple Watch SE 3",
+      "variant": "셀룰러"
+    },
+    {
+      "id": "product_93a6e51e27cd9eb4ec08",
+      "brand": "Apple",
+      "model": "Apple Watch SE 3",
+      "variant": "고장·파손"
+    },
+    {
+      "id": "product_6652d9df5c7baa17722b",
+      "brand": "Samsung",
+      "model": "Galaxy Watch 9",
+      "variant": "40mm"
+    },
+    {
+      "id": "product_a263d914f78e048d4d4f",
+      "brand": "Samsung",
+      "model": "Galaxy Watch 9",
+      "variant": "44mm"
+    },
+    {
+      "id": "product_f4cc8206df6705d048c0",
+      "brand": "Samsung",
+      "model": "Galaxy Watch 9",
+      "variant": "고장·파손"
+    },
+    {
+      "id": "product_04f4884eaae71b8d3866",
+      "brand": "Samsung",
+      "model": "Galaxy Watch 7",
+      "variant": "40mm"
+    },
+    {
+      "id": "product_746bfc00e8892d5d42b4",
+      "brand": "Samsung",
+      "model": "Galaxy Watch 7",
+      "variant": "44mm"
+    },
+    {
+      "id": "product_8769c2c32f18f764c042",
+      "brand": "Samsung",
+      "model": "Galaxy Watch 7",
+      "variant": "고장·파손"
+    },
+    {
+      "id": "product_81b8ff4e1bf071cdcbd6",
+      "brand": "Samsung",
+      "model": "Galaxy Watch Ultra",
+      "variant": "47mm"
+    },
+    {
+      "id": "product_b1fc386b587663ade67e",
+      "brand": "Samsung",
+      "model": "Galaxy Watch Ultra",
+      "variant": "고장·파손"
+    },
+    {
+      "id": "product_b3a77e8222d4c9897705",
+      "brand": "Samsung",
+      "model": "Galaxy Watch Ultra 2",
+      "variant": "47mm"
+    },
+    {
+      "id": "product_860032797fdeb352652c",
+      "brand": "Samsung",
+      "model": "Galaxy Watch Ultra 2",
+      "variant": "고장·파손"
+    },
+    {
+      "id": "product_61288daab45bdfe08def",
+      "brand": "Nintendo",
+      "model": "Nintendo Switch OLED",
+      "variant": "본체"
+    },
+    {
+      "id": "product_a88b965818f8b967e2f4",
+      "brand": "Nintendo",
+      "model": "Nintendo Switch OLED",
+      "variant": "고장·파손"
+    },
+    {
+      "id": "product_6a1c7b3e021044276a27",
+      "brand": "Nintendo",
+      "model": "Nintendo Switch Lite",
+      "variant": "본체"
+    },
+    {
+      "id": "product_04caab2844af0af5df21",
+      "brand": "Nintendo",
+      "model": "Nintendo Switch Lite",
+      "variant": "고장·파손"
+    },
+    {
+      "id": "product_bff733dc7e94c5d7acf4",
+      "brand": "ASUS",
+      "model": "ROG Ally X",
+      "variant": "본체"
+    },
+    {
+      "id": "product_ad90ecd75f88d098e6d9",
+      "brand": "ASUS",
+      "model": "ROG Ally X",
+      "variant": "고장·파손"
+    },
+    {
+      "id": "product_da77ced8f721eaa1737e",
+      "brand": "ASUS",
+      "model": "ROG Xbox Ally X",
+      "variant": "본체"
+    },
+    {
+      "id": "product_2ac0c9422bb715e1020a",
+      "brand": "ASUS",
+      "model": "ROG Xbox Ally X",
+      "variant": "고장·파손"
+    },
+    {
+      "id": "product_b3690b5b71b4864fecbd",
+      "brand": "Valve",
+      "model": "Steam Deck LCD",
+      "variant": "64GB"
+    },
+    {
+      "id": "product_501cff6b2a4997c3ed5e",
+      "brand": "Valve",
+      "model": "Steam Deck LCD",
+      "variant": "256GB"
+    },
+    {
+      "id": "product_bd9c5cca6642432807c9",
+      "brand": "Valve",
+      "model": "Steam Deck LCD",
+      "variant": "512GB"
+    },
+    {
+      "id": "product_56d507972a58556754b4",
+      "brand": "Valve",
+      "model": "Steam Deck LCD",
+      "variant": "용량 미확인"
+    },
+    {
+      "id": "product_bb95b19e9e99f0aefa91",
+      "brand": "Valve",
+      "model": "Steam Deck LCD",
+      "variant": "고장·파손"
+    },
+    {
+      "id": "product_cddd82935d5fc4d5753d",
+      "brand": "NVIDIA",
+      "model": "RTX 5060 Ti",
+      "variant": "8GB"
+    },
+    {
+      "id": "product_4014b9c41f1ae8902529",
+      "brand": "NVIDIA",
+      "model": "RTX 5060 Ti",
+      "variant": "16GB"
+    },
+    {
+      "id": "product_67a1c33df39a53620426",
+      "brand": "NVIDIA",
+      "model": "RTX 5060 Ti",
+      "variant": "고장·파손"
+    },
+    {
+      "id": "product_64afceeea8da2b6d36aa",
+      "brand": "AMD",
+      "model": "RX 9070 XT",
+      "variant": "16GB"
+    },
+    {
+      "id": "product_bb8e3d203631f38e971e",
+      "brand": "AMD",
+      "model": "RX 9070 XT",
+      "variant": "고장·파손"
+    },
+    {
+      "id": "product_5b32f5092a7c980ffa0b",
+      "brand": "NVIDIA",
+      "model": "RTX 4080 Super",
+      "variant": "16GB"
+    },
+    {
+      "id": "product_4044f19a59013b088e5a",
+      "brand": "NVIDIA",
+      "model": "RTX 4080 Super",
+      "variant": "고장·파손"
+    },
+    {
+      "id": "product_53079bbb12c7dda4e74e",
+      "brand": "NVIDIA",
+      "model": "RTX 4070 Ti",
+      "variant": "12GB"
+    },
+    {
+      "id": "product_69bc9a9beb8bd463bbf9",
+      "brand": "NVIDIA",
+      "model": "RTX 4070 Ti",
+      "variant": "고장·파손"
+    },
+    {
+      "id": "product_23baf45c974271ba841a",
+      "brand": "NVIDIA",
+      "model": "RTX 4060 Ti",
+      "variant": "8GB"
+    },
+    {
+      "id": "product_87f3598ce51ac9b4cb51",
+      "brand": "NVIDIA",
+      "model": "RTX 4060 Ti",
+      "variant": "16GB"
+    },
+    {
+      "id": "product_7bf030d81e5f1fe92aef",
+      "brand": "NVIDIA",
+      "model": "RTX 4060 Ti",
+      "variant": "고장·파손"
+    },
+    {
+      "id": "product_4c0b12f57a7dd2af499f",
+      "brand": "NVIDIA",
+      "model": "RTX 4060",
+      "variant": "8GB"
+    },
+    {
+      "id": "product_9c654f011a36a8bacf52",
+      "brand": "NVIDIA",
+      "model": "RTX 4060",
+      "variant": "고장·파손"
+    },
+    {
+      "id": "product_cf1b5ae05db85a549a05",
+      "brand": "NVIDIA",
+      "model": "RTX 3070",
+      "variant": "8GB"
+    },
+    {
+      "id": "product_190b941f35f4626b8b32",
+      "brand": "NVIDIA",
+      "model": "RTX 3070",
+      "variant": "고장·파손"
+    },
+    {
+      "id": "product_6601806e9f1eed0bc4df",
+      "brand": "NVIDIA",
+      "model": "RTX 3060 Ti",
+      "variant": "8GB"
+    },
+    {
+      "id": "product_2d147d21973fecb2c893",
+      "brand": "NVIDIA",
+      "model": "RTX 3060 Ti",
+      "variant": "고장·파손"
+    },
+    {
+      "id": "product_b26c23a8a6cdecd6a4fa",
+      "brand": "NVIDIA",
+      "model": "RTX 3060",
+      "variant": "8GB"
+    },
+    {
+      "id": "product_6575e9f0cddcff3ef315",
+      "brand": "NVIDIA",
+      "model": "RTX 3060",
+      "variant": "12GB"
+    },
+    {
+      "id": "product_0aaad03ebd7bdf4366a5",
+      "brand": "NVIDIA",
+      "model": "RTX 3060",
       "variant": "고장·파손"
     }
   ]

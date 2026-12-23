@@ -1,5 +1,8 @@
+import io
 import json
+import threading
 import unittest
+import urllib.error
 from datetime import datetime, timezone
 from unittest import mock
 
@@ -65,19 +68,15 @@ class BunjangCollectorTest(unittest.TestCase):
 
 
 class SearchQueryConfigTest(unittest.TestCase):
-    def test_every_catalog_model_has_one_search_word(self):
+    def test_every_active_catalog_model_has_one_search_word(self):
         import json
 
         queries = json.loads(collector.QUERIES.read_text())["queries"]
         catalog = json.loads((collector.ROOT / "data" / "catalog" / "products.json").read_text())["products"]
         models = [query["model"] for query in queries]
         self.assertEqual(len(models), len(set(models)))
-        self.assertEqual(set(models), {product["model"] for product in catalog})
+        self.assertEqual(set(models), {product["model"] for product in catalog if product.get("active", True)})
         self.assertTrue(all(query["search_word"].strip() for query in queries))
-
-
-if __name__ == "__main__":
-    unittest.main()
 
 
 class JoongnaDescriptionTest(unittest.TestCase):
@@ -97,3 +96,51 @@ class JoongnaDescriptionTest(unittest.TestCase):
         chunk = [1, '6:{"productDescription":"바로 적힌 본문"}']
         html = f"<script>self.__next_f.push({json.dumps(chunk, ensure_ascii=False)})</script>"
         self.assertEqual(joongna_description_from_html(html), "바로 적힌 본문")
+
+    def test_missing_vs_empty(self):
+        self.assertIsNone(collector.joongna_description_from_html("blocked"))
+        html = f'<script>self.__next_f.push({json.dumps([1, json.dumps(dict(productDescription=""), separators=(",", ":"))])})</script>'
+        self.assertEqual(collector.joongna_description_from_html(html), "")
+        with mock.patch.object(collector, "request_json", side_effect=[{}, {"data": {"product": {"description": ""}}}]):
+            self.assertIsNone(collector.bunjang_description("1"))
+            self.assertEqual(collector.bunjang_description("2"), "")
+
+
+class TransportTest(unittest.TestCase):
+    @mock.patch.object(collector.time, "sleep")
+    def test_retry_and_close(self, _):
+        for code, calls in [(400, 1), (404, 1), (403, 3), (429, 3), (500, 3)]:
+            errors = [urllib.error.HTTPError("https://example.org", code, "", {}, io.BytesIO()) for _ in range(calls)]
+            with mock.patch.object(collector.urllib.request, "urlopen", side_effect=errors) as get:
+                with self.assertRaises(urllib.error.HTTPError):
+                    collector.request_json("https://example.org")
+                self.assertEqual(get.call_count, calls)
+                self.assertTrue(all(e.closed for e in errors))
+
+    def test_parallel_search_and_redaction(self):
+        barrier = threading.Barrier(2, timeout=2)
+        def search(*args):
+            barrier.wait()
+            return {"listings": []}
+        def fail(*args):
+            barrier.wait()
+            raise ValueError("seller_id 1234567")
+        with mock.patch.object(collector, "collect_joongna", fail), mock.patch.object(collector, "collect_bunjang", search), \
+                mock.patch.object(collector, "REQUEST_DELAY_SECONDS", 0), mock.patch.object(collector, "timestamp", return_value="end"):
+            raw, failures = collector.collect("test", [{"model": "a", "search_word": "a"}], 25, 1, 1)
+        self.assertEqual(raw["fetched_at"], "end")
+        self.assertIn("started_at", raw["notes"])
+        self.assertEqual(failures, ["a / joongna: ValueError"])
+        self.assertNotIn("1234567", str(raw))
+
+    def test_one_market_failure_stops_run(self):
+        with mock.patch("sys.argv", ["collect", "out", "--run-id", "test"]), \
+                mock.patch.object(collector, "collect", side_effect=lambda run, qs, *_: ({}, ["error"] * len(qs))), \
+                mock.patch.object(collector.Path, "write_text"), mock.patch.object(collector.Path, "mkdir"), \
+                mock.patch("sys.stderr", new_callable=io.StringIO):
+            with self.assertRaises(SystemExit):
+                collector.main()
+
+
+if __name__ == "__main__":
+    unittest.main()

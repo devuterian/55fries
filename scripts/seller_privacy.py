@@ -1,7 +1,7 @@
 """판매자 번호를 레포에 원문으로 남기지 않기 위한 가명 처리.
 
 판매자 번호는 같은 판매자끼리 묶는 데만 쓰이므로, 비밀 솔트로 만든 HMAC-SHA256 앞 16자리로 바꾼다.
-솔트는 레포 밖에 둔다: 환경변수 `SALMANHANGA_SALT`(GitHub Actions 시크릿) 또는 `~/.config/salmanhanga/salt` 파일.
+솔트는 레포 밖에 둔다: 환경변수 `FIVEFIVEFRIES_SALT`(GitHub Actions 시크릿) 또는 `~/.config/55fries/salt` 파일.
 """
 from __future__ import annotations
 
@@ -11,8 +11,10 @@ import os
 import re
 from pathlib import Path
 
-SALT_ENV = "SALMANHANGA_SALT"
-SALT_FILE = Path.home() / ".config" / "salmanhanga" / "salt"
+SALT_ENV = "FIVEFIVEFRIES_SALT"
+SALT_FILE = Path.home() / ".config" / "55fries" / "salt"
+LEGACY_SALT_ENV = "SALMANHANGA_SALT"
+LEGACY_SALT_FILE = Path.home() / ".config" / "salmanhanga" / "salt"
 STORE_URL = "https://web.joongna.com/store/"
 
 
@@ -24,6 +26,10 @@ def load_salt() -> bytes:
     value = os.environ.get(SALT_ENV, "").strip()
     if not value and SALT_FILE.is_file():
         value = SALT_FILE.read_text().strip()
+    if not value:
+        value = os.environ.get(LEGACY_SALT_ENV, "").strip()
+    if not value and LEGACY_SALT_FILE.is_file():
+        value = LEGACY_SALT_FILE.read_text().strip()
     if not value:
         raise SaltMissing(
             f"판매자 번호를 가리는 솔트가 없어요. 환경변수 {SALT_ENV} 또는 {SALT_FILE} 파일을 만들어 주세요. "

@@ -2,6 +2,7 @@
 
 PYTHON ?= python3
 
+# make build test verify를 함께 실행하면 두 목표가 bootstrap 한 번을 공유한다.
 bootstrap:
 	$(PYTHON) scripts/manage_db.py bootstrap
 

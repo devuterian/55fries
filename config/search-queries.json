@@ -126,10 +126,6 @@
       "search_word": "아이폰 17"
     },
     {
-      "model": "iPhone 17 Plus",
-      "search_word": "iPhone 17 Plus"
-    },
-    {
       "model": "iPhone 17 Pro",
       "search_word": "아이폰 17 프로"
     },
@@ -199,15 +195,18 @@
     },
     {
       "model": "Insta360 Ace Pro 2",
-      "search_word": "Insta360 Ace Pro 2"
+      "search_word": "Insta360 Ace Pro 2",
+      "min_price_krw": 80000
     },
     {
       "model": "Insta360 GO 3S",
-      "search_word": "Insta360 GO 3S"
+      "search_word": "Insta360 GO 3S",
+      "min_price_krw": 80000
     },
     {
       "model": "Insta360 GO Ultra",
-      "search_word": "Insta360 GO Ultra"
+      "search_word": "Insta360 GO Ultra",
+      "min_price_krw": 80000
     },
     {
       "model": "Canon PowerShot V1",
@@ -327,15 +326,15 @@
     },
     {
       "model": "OM System TG-7",
-      "search_word": "올림푸스 TG-7"
+      "search_word": "TG-7"
     },
     {
       "model": "GoPro MISSION 1",
-      "search_word": "고프로 Mission 1"
+      "search_word": "MISSION 1"
     },
     {
       "model": "GoPro MISSION 1 PRO",
-      "search_word": "고프로 Mission 1 Pro"
+      "search_word": "MISSION 1 PRO"
     },
     {
       "model": "Insta360 X6",
@@ -507,10 +506,6 @@
       "search_word": "갤럭시 워치8 클래식"
     },
     {
-      "model": "Galaxy Tab S10",
-      "search_word": "갤럭시 탭 S10"
-    },
-    {
       "model": "Galaxy Tab S10+",
       "search_word": "갤럭시 탭 S10 플러스"
     },
@@ -569,6 +564,229 @@
     {
       "model": "RTX 5070 Ti",
       "search_word": "RTX 5070 Ti"
+    },
+    {
+      "model": "iPhone 18 Pro",
+      "search_word": "아이폰 18 프로"
+    },
+    {
+      "model": "iPhone 18 Pro Max",
+      "search_word": "아이폰 18 프로맥스"
+    },
+    {
+      "model": "iPhone Duo",
+      "search_word": "아이폰 듀오"
+    },
+    {
+      "model": "iPhone 17e",
+      "search_word": "아이폰 17e"
+    },
+    {
+      "model": "iPhone 13 mini",
+      "search_word": "아이폰 13 미니"
+    },
+    {
+      "model": "iPhone 13 Pro Max",
+      "search_word": "아이폰 13 프로맥스"
+    },
+    {
+      "model": "iPhone 14",
+      "search_word": "아이폰 14"
+    },
+    {
+      "model": "Galaxy Z Fold8",
+      "search_word": "갤럭시 Z 폴드8"
+    },
+    {
+      "model": "Galaxy Z Fold8 Ultra",
+      "search_word": "갤럭시 Z 폴드8 울트라"
+    },
+    {
+      "model": "Galaxy Z Flip8",
+      "search_word": "갤럭시 Z 플립8"
+    },
+    {
+      "model": "iPad Pro M5",
+      "search_word": "아이패드 프로 M5"
+    },
+    {
+      "model": "iPad Air M4",
+      "search_word": "아이패드 에어 M4"
+    },
+    {
+      "model": "iPad A16",
+      "search_word": "아이패드 A16"
+    },
+    {
+      "model": "iPad mini 8",
+      "search_word": "아이패드 미니8"
+    },
+    {
+      "model": "Galaxy Tab S11",
+      "search_word": "갤럭시탭 S11"
+    },
+    {
+      "model": "Galaxy Tab S11 Ultra",
+      "search_word": "갤럭시탭 S11 울트라"
+    },
+    {
+      "model": "Galaxy Tab S12 Ultra",
+      "search_word": "갤럭시탭 S12 울트라"
+    },
+    {
+      "model": "Galaxy Tab S10 FE",
+      "search_word": "갤럭시탭 S10 FE"
+    },
+    {
+      "model": "MacBook Air M5",
+      "search_word": "맥북 에어 M5"
+    },
+    {
+      "model": "MacBook Pro M5",
+      "search_word": "맥북 프로 M5"
+    },
+    {
+      "model": "MacBook Pro M4",
+      "search_word": "맥북 프로 M4"
+    },
+    {
+      "model": "MacBook Air M2",
+      "search_word": "맥북 에어 M2"
+    },
+    {
+      "model": "MacBook Air M1",
+      "search_word": "맥북 에어 M1"
+    },
+    {
+      "model": "MacBook Neo",
+      "search_word": "맥북 네오"
+    },
+    {
+      "model": "Sony ZV-E10 II",
+      "search_word": "소니 ZV-E10 II"
+    },
+    {
+      "model": "Sony FX30",
+      "search_word": "소니 FX30"
+    },
+    {
+      "model": "Canon EOS R50",
+      "search_word": "캐논 R50"
+    },
+    {
+      "model": "Insta360 X5",
+      "search_word": "인스타360 X5",
+      "min_price_krw": 80000
+    },
+    {
+      "model": "Insta360 X4",
+      "search_word": "인스타360 X4",
+      "min_price_krw": 80000
+    },
+    {
+      "model": "Galaxy Buds4 Pro",
+      "search_word": "갤럭시 버즈4 프로",
+      "min_price_krw": 50000
+    },
+    {
+      "model": "Galaxy Buds3 Pro",
+      "search_word": "갤럭시 버즈3 프로",
+      "min_price_krw": 50000
+    },
+    {
+      "model": "Sony WF-1000XM6",
+      "search_word": "소니 WF-1000XM6"
+    },
+    {
+      "model": "AirPods Max 2",
+      "search_word": "에어팟 맥스2",
+      "min_price_krw": 50000
+    },
+    {
+      "model": "Apple Watch Series 12",
+      "search_word": "애플워치 12"
+    },
+    {
+      "model": "Apple Watch Ultra 4",
+      "search_word": "애플워치 울트라4"
+    },
+    {
+      "model": "Apple Watch SE 3",
+      "search_word": "애플워치 SE3"
+    },
+    {
+      "model": "Galaxy Watch 9",
+      "search_word": "갤럭시워치 9"
+    },
+    {
+      "model": "Galaxy Watch 7",
+      "search_word": "갤럭시워치 7",
+      "min_price_krw": 50000
+    },
+    {
+      "model": "Galaxy Watch Ultra",
+      "search_word": "갤럭시워치 울트라"
+    },
+    {
+      "model": "Galaxy Watch Ultra 2",
+      "search_word": "갤럭시워치 울트라2"
+    },
+    {
+      "model": "Nintendo Switch OLED",
+      "search_word": "닌텐도 스위치 OLED"
+    },
+    {
+      "model": "Nintendo Switch Lite",
+      "search_word": "닌텐도 스위치 라이트",
+      "min_price_krw": 80000
+    },
+    {
+      "model": "ROG Ally X",
+      "search_word": "ROG Ally X"
+    },
+    {
+      "model": "ROG Xbox Ally X",
+      "search_word": "ROG Xbox Ally X"
+    },
+    {
+      "model": "Steam Deck LCD",
+      "search_word": "스팀덱 LCD"
+    },
+    {
+      "model": "RTX 5060 Ti",
+      "search_word": "RTX 5060 Ti"
+    },
+    {
+      "model": "RX 9070 XT",
+      "search_word": "RX 9070 XT"
+    },
+    {
+      "model": "RTX 4080 Super",
+      "search_word": "RTX 4080 Super"
+    },
+    {
+      "model": "RTX 4070 Ti",
+      "search_word": "RTX 4070 Ti"
+    },
+    {
+      "model": "RTX 4060 Ti",
+      "search_word": "RTX 4060 Ti"
+    },
+    {
+      "model": "RTX 4060",
+      "search_word": "RTX 4060"
+    },
+    {
+      "model": "RTX 3070",
+      "search_word": "RTX 3070"
+    },
+    {
+      "model": "RTX 3060 Ti",
+      "search_word": "RTX 3060 Ti"
+    },
+    {
+      "model": "RTX 3060",
+      "search_word": "RTX 3060"
     }
   ]
 }

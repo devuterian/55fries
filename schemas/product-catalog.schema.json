@@ -16,7 +16,8 @@
           "id": {"type": "string", "pattern": "^product_[0-9a-f]{20}$"},
           "brand": {"type": "string", "minLength": 1},
           "model": {"type": "string", "minLength": 1},
-          "variant": {"type": "string"}
+          "variant": {"type": "string"},
+          "active": {"type": "boolean", "default": true}
         },
         "additionalProperties": false
       }
