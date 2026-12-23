@@ -8,8 +8,8 @@
       "brand": "SONY",
       "model": "Sony a7C II",
       "variant": "바디",
-      "seller_external_id": "web-profile-simsul888",
-      "seller_name": "심술888",
+      "seller_external_id": "bc44e7a1b243d06c",
+      "seller_name": null,
       "title": "소니 A7C2 풀프레임 미러리스 바디 (ILCE-7CM2)",
       "listing_url": "https://web.joongna.com/product/227665381",
       "price_krw": 1920000,
@@ -29,13 +29,13 @@
   "seller_safety_checks": [
     {
       "marketplace": "joongna",
-      "seller_external_id": "web-profile-simsul888",
+      "seller_external_id": "bc44e7a1b243d06c",
       "checked_at": "2026-09-20T23:40:00+09:00",
       "verification_status": "verified",
       "safe_trade_count": 35,
       "source_url": "https://web.joongna.com/product/227665381",
       "raw": {
-        "seller_name": "심술888",
+        "seller_name": null,
         "profile_text": "안심결제 35건"
       }
     }
