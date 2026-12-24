@@ -1,5 +1,5 @@
 {
-  "as_of_kst": "2026-12-24T00:48:23+09:00",
+  "as_of_kst": "2026-12-24T10:27:14+09:00",
   "status": "normalized",
   "rules": {
     "ruleset_id": "2026-09-20-v2",
@@ -33,8 +33,8 @@
       "safety": "주의 · 안전거래 0회",
       "low6": 1000000,
       "low6Url": "https://web.joongna.com/product/234338679",
-      "avg3": 1070182,
-      "n3": 148,
+      "avg3": 1073647,
+      "n3": 150,
       "note": "3개월 평균은 중고나라 판매가 차트 기준(모델 전체 구성 혼합, 개별 매물 링크 없음). 판매완료 판매 시각은 마지막 수정 시각으로 근사."
     },
     {
@@ -183,8 +183,8 @@
       "safety": "주의 · 안전거래 이력 확인불가",
       "low6": 70000,
       "low6Url": "https://web.joongna.com/product/233995111",
-      "avg3": 96429,
-      "n3": 7,
+      "avg3": 99375,
+      "n3": 8,
       "note": "판매완료 판매 시각은 마지막 수정 시각으로 근사."
     },
     {
@@ -198,8 +198,8 @@
       "safety": "주의 · 안전거래 이력 확인불가",
       "low6": 120000,
       "low6Url": "https://web.joongna.com/product/233875019",
-      "avg3": 211333,
-      "n3": 66,
+      "avg3": 209656,
+      "n3": 64,
       "note": "3개월 평균은 중고나라 판매가 차트 기준(모델 전체 구성 혼합, 개별 매물 링크 없음). 판매완료 판매 시각은 마지막 수정 시각으로 근사."
     },
     {
@@ -236,11 +236,11 @@
       "brand": "Apple",
       "model": "AirPods Pro 2",
       "variant": "고장·파손",
-      "current": null,
-      "currentUrl": null,
+      "current": 55000,
+      "currentUrl": "https://m.bunjang.co.kr/products/463934504",
       "safe": null,
       "safeUrl": null,
-      "safety": "현재 판매중 정상 후보 없음",
+      "safety": "주의 · 안전거래 이력 확인불가",
       "low6": 50000,
       "low6Url": "https://web.joongna.com/product/233289620",
       "avg3": 50000,
@@ -258,8 +258,8 @@
       "safety": "주의 · 안전거래 이력 확인불가",
       "low6": 60000,
       "low6Url": "https://web.joongna.com/product/232679730",
-      "avg3": 114825,
-      "n3": 283,
+      "avg3": 114469,
+      "n3": 285,
       "note": "3개월 평균은 중고나라 판매가 차트 기준(모델 전체 구성 혼합, 개별 매물 링크 없음). 판매완료 판매 시각은 마지막 수정 시각으로 근사."
     },
     {
@@ -288,8 +288,8 @@
       "safety": "주의 · 안전거래 이력 확인불가",
       "low6": 120000,
       "low6Url": "https://web.joongna.com/product/233613891",
-      "avg3": 222283,
-      "n3": 293,
+      "avg3": 222412,
+      "n3": 294,
       "note": "3개월 평균은 중고나라 판매가 차트 기준(모델 전체 구성 혼합, 개별 매물 링크 없음). 판매완료 판매 시각은 마지막 수정 시각으로 근사."
     },
     {
@@ -299,7 +299,7 @@
       "current": 180000,
       "currentUrl": "https://m.bunjang.co.kr/products/454895714",
       "safe": 220000,
-      "safeUrl": "https://web.joongna.com/product/234945926",
+      "safeUrl": "https://web.joongna.com/product/234808743",
       "safety": "주의 · 안전거래 이력 확인불가",
       "low6": 210000,
       "low6Url": "https://web.joongna.com/product/234452310",
@@ -438,8 +438,8 @@
       "safety": "주의 · 안전거래 이력 확인불가",
       "low6": 340000,
       "low6Url": "https://web.joongna.com/product/234426868",
-      "avg3": 445214,
-      "n3": 84,
+      "avg3": 444565,
+      "n3": 85,
       "note": "3개월 평균은 중고나라 판매가 차트 기준(모델 전체 구성 혼합, 개별 매물 링크 없음). 판매완료 판매 시각은 마지막 수정 시각으로 근사."
     },
     {
@@ -453,8 +453,8 @@
       "safety": "주의 · 안전거래 이력 확인불가",
       "low6": 250000,
       "low6Url": "https://web.joongna.com/product/234924686",
-      "avg3": 445214,
-      "n3": 84,
+      "avg3": 444565,
+      "n3": 85,
       "note": "3개월 평균은 중고나라 판매가 차트 기준(모델 전체 구성 혼합, 개별 매물 링크 없음). 판매완료 판매 시각은 마지막 수정 시각으로 근사."
     },
     {
@@ -468,8 +468,8 @@
       "safety": "주의 · 안전거래 이력 확인불가",
       "low6": 335000,
       "low6Url": "https://web.joongna.com/product/234612757",
-      "avg3": 445214,
-      "n3": 84,
+      "avg3": 444565,
+      "n3": 85,
       "note": "3개월 평균은 중고나라 판매가 차트 기준(모델 전체 구성 혼합, 개별 매물 링크 없음). 판매완료 판매 시각은 마지막 수정 시각으로 근사."
     },
     {
@@ -483,8 +483,8 @@
       "safety": "주의 · 안전거래 0회",
       "low6": 210000,
       "low6Url": "https://web.joongna.com/product/234356393",
-      "avg3": 445214,
-      "n3": 84,
+      "avg3": 444565,
+      "n3": 85,
       "note": "3개월 평균은 중고나라 판매가 차트 기준(모델 전체 구성 혼합, 개별 매물 링크 없음). 판매완료 판매 시각은 마지막 수정 시각으로 근사."
     },
     {
@@ -513,8 +513,8 @@
       "safety": "주의 · 안전거래 이력 확인불가",
       "low6": 450000,
       "low6Url": "https://web.joongna.com/product/234576014",
-      "avg3": 602438,
-      "n3": 56,
+      "avg3": 604818,
+      "n3": 55,
       "note": "3개월 평균은 중고나라 판매가 차트 기준(모델 전체 구성 혼합, 개별 매물 링크 없음). 판매완료 판매 시각은 마지막 수정 시각으로 근사."
     },
     {
@@ -528,8 +528,8 @@
       "safety": "주의 · 안전거래 0회",
       "low6": 450000,
       "low6Url": "https://web.joongna.com/product/234758777",
-      "avg3": 602438,
-      "n3": 56,
+      "avg3": 604818,
+      "n3": 55,
       "note": "3개월 평균은 중고나라 판매가 차트 기준(모델 전체 구성 혼합, 개별 매물 링크 없음). 판매완료 판매 시각은 마지막 수정 시각으로 근사."
     },
     {
@@ -553,13 +553,13 @@
       "variant": "셀룰러",
       "current": 480000,
       "currentUrl": "https://m.bunjang.co.kr/products/463669607",
-      "safe": 880000,
-      "safeUrl": "https://web.joongna.com/product/234823394",
+      "safe": 550000,
+      "safeUrl": "https://web.joongna.com/product/235101476",
       "safety": "주의 · 안전거래 이력 확인불가",
       "low6": 550000,
       "low6Url": "https://web.joongna.com/product/234442239",
-      "avg3": 602438,
-      "n3": 56,
+      "avg3": 604818,
+      "n3": 55,
       "note": "3개월 평균은 중고나라 판매가 차트 기준(모델 전체 구성 혼합, 개별 매물 링크 없음). 판매완료 판매 시각은 마지막 수정 시각으로 근사."
     },
     {
@@ -633,8 +633,8 @@
       "safety": "주의 · 안전거래 이력 확인불가",
       "low6": 789250,
       "low6Url": "https://web.joongna.com/product/234918972",
-      "avg3": 931510,
-      "n3": 26,
+      "avg3": 937200,
+      "n3": 25,
       "note": "3개월 평균은 중고나라 판매가 차트 기준(모델 전체 구성 혼합, 개별 매물 링크 없음). 판매완료 판매 시각은 마지막 수정 시각으로 근사."
     },
     {
@@ -708,8 +708,8 @@
       "safety": "주의 · 안전거래 이력 확인불가",
       "low6": 300000,
       "low6Url": "https://web.joongna.com/product/234726448",
-      "avg3": 562554,
-      "n3": 130,
+      "avg3": 561876,
+      "n3": 129,
       "note": "3개월 평균은 중고나라 판매가 차트 기준(모델 전체 구성 혼합, 개별 매물 링크 없음). 판매완료 판매 시각은 마지막 수정 시각으로 근사."
     },
     {
@@ -778,8 +778,8 @@
       "variant": "13인치",
       "current": 800000,
       "currentUrl": "https://web.joongna.com/product/235014286",
-      "safe": 800000,
-      "safeUrl": "https://web.joongna.com/product/235081027",
+      "safe": 1010000,
+      "safeUrl": "https://web.joongna.com/product/235092928",
       "safety": "주의 · 안전거래 0회",
       "low6": 900000,
       "low6Url": "https://web.joongna.com/product/234953629",
@@ -791,11 +791,11 @@
       "brand": "Apple",
       "model": "MacBook Air M4",
       "variant": "15인치",
-      "current": 1150000,
-      "currentUrl": "https://web.joongna.com/product/234931445",
+      "current": 1380000,
+      "currentUrl": "https://web.joongna.com/product/235048122",
       "safe": 1380000,
       "safeUrl": "https://web.joongna.com/product/235048122",
-      "safety": "주의 · 안전거래 0회",
+      "safety": "안전거래 이력 확인됨",
       "low6": 1100000,
       "low6Url": "https://web.joongna.com/product/234212004",
       "avg3": 1355716,
@@ -946,11 +946,11 @@
       "safe": null,
       "safeUrl": null,
       "safety": "현재 판매중 정상 후보 없음",
-      "low6": null,
-      "low6Url": null,
-      "avg3": null,
-      "n3": 0,
-      "note": "6개월 판매완료 최저가 · 3개월 판매완료 평균가 표본 미확보"
+      "low6": 1800000,
+      "low6Url": "https://web.joongna.com/product/234938815",
+      "avg3": 1800000,
+      "n3": 1,
+      "note": "판매완료 판매 시각은 마지막 수정 시각으로 근사."
     },
     {
       "brand": "Apple",
@@ -1166,11 +1166,11 @@
       "brand": "Apple",
       "model": "iPad Air M3",
       "variant": "11인치",
-      "current": 500000,
-      "currentUrl": "https://web.joongna.com/product/235092528",
+      "current": 550000,
+      "currentUrl": "https://m.bunjang.co.kr/products/463724443",
       "safe": 700000,
       "safeUrl": "https://web.joongna.com/product/235054127",
-      "safety": "주의 · 안전거래 0회",
+      "safety": "주의 · 안전거래 이력 확인불가",
       "low6": 640000,
       "low6Url": "https://web.joongna.com/product/233861216",
       "avg3": 805197,
@@ -1218,8 +1218,8 @@
       "safety": "안전거래 이력 확인됨",
       "low6": 680000,
       "low6Url": "https://web.joongna.com/product/234497404",
-      "avg3": 1003033,
-      "n3": 105,
+      "avg3": 1002722,
+      "n3": 106,
       "note": "3개월 평균은 중고나라 판매가 차트 기준(모델 전체 구성 혼합, 개별 매물 링크 없음). 판매완료 판매 시각은 마지막 수정 시각으로 근사."
     },
     {
@@ -1233,8 +1233,8 @@
       "safety": "주의 · 안전거래 이력 확인불가",
       "low6": 1100000,
       "low6Url": "https://web.joongna.com/product/234460428",
-      "avg3": 1003033,
-      "n3": 105,
+      "avg3": 1002722,
+      "n3": 106,
       "note": "3개월 평균은 중고나라 판매가 차트 기준(모델 전체 구성 혼합, 개별 매물 링크 없음). 판매완료 판매 시각은 마지막 수정 시각으로 근사."
     },
     {
@@ -1304,12 +1304,12 @@
       "current": 880000,
       "currentUrl": "https://web.joongna.com/product/234906156",
       "safe": 1150000,
-      "safeUrl": "https://web.joongna.com/product/234724380",
+      "safeUrl": "https://web.joongna.com/product/234890240",
       "safety": "주의 · 안전거래 0회",
       "low6": 1100000,
       "low6Url": "https://web.joongna.com/product/234559249",
-      "avg3": 1512276,
-      "n3": 221,
+      "avg3": 1510645,
+      "n3": 222,
       "note": "3개월 평균은 중고나라 판매가 차트 기준(모델 전체 구성 혼합, 개별 매물 링크 없음). 판매완료 판매 시각은 마지막 수정 시각으로 근사."
     },
     {
@@ -1323,19 +1323,19 @@
       "safety": "안전거래 이력 확인됨",
       "low6": 1000000,
       "low6Url": "https://web.joongna.com/product/234812711",
-      "avg3": 1512276,
-      "n3": 221,
+      "avg3": 1510645,
+      "n3": 222,
       "note": "3개월 평균은 중고나라 판매가 차트 기준(모델 전체 구성 혼합, 개별 매물 링크 없음). 판매완료 판매 시각은 마지막 수정 시각으로 근사."
     },
     {
       "brand": "Apple",
       "model": "iPad Pro M5",
       "variant": "고장·파손",
-      "current": 1500000,
-      "currentUrl": "https://web.joongna.com/product/234390060",
-      "safe": null,
-      "safeUrl": null,
-      "safety": "주의 · 안전거래 0회",
+      "current": 400000,
+      "currentUrl": "https://web.joongna.com/product/235001177",
+      "safe": 400000,
+      "safeUrl": "https://web.joongna.com/product/235001177",
+      "safety": "안전거래 이력 확인됨",
       "low6": null,
       "low6Url": null,
       "avg3": null,
@@ -1368,8 +1368,8 @@
       "safety": "주의 · 안전거래 이력 확인불가",
       "low6": 400000,
       "low6Url": "https://web.joongna.com/product/233398970",
-      "avg3": 622762,
-      "n3": 164,
+      "avg3": 621841,
+      "n3": 170,
       "note": "3개월 평균은 중고나라 판매가 차트 기준(모델 전체 구성 혼합, 개별 매물 링크 없음). 판매완료 판매 시각은 마지막 수정 시각으로 근사."
     },
     {
@@ -1451,10 +1451,10 @@
       "brand": "Apple",
       "model": "iPhone 13",
       "variant": "128GB",
-      "current": 220000,
-      "currentUrl": "https://web.joongna.com/product/234258457",
-      "safe": 220000,
-      "safeUrl": "https://web.joongna.com/product/234258457",
+      "current": 194000,
+      "currentUrl": "https://web.joongna.com/product/235088332",
+      "safe": 194000,
+      "safeUrl": "https://web.joongna.com/product/235088332",
       "safety": "안전거래 이력 확인됨",
       "low6": 180000,
       "low6Url": "https://web.joongna.com/product/234255307",
@@ -1468,8 +1468,8 @@
       "variant": "256GB",
       "current": 250000,
       "currentUrl": "https://web.joongna.com/product/234962521",
-      "safe": 320000,
-      "safeUrl": "https://web.joongna.com/product/233286014",
+      "safe": 330000,
+      "safeUrl": "https://web.joongna.com/product/235062505",
       "safety": "주의 · 안전거래 0회",
       "low6": 320000,
       "low6Url": "https://web.joongna.com/product/234139755",
@@ -1481,8 +1481,8 @@
       "brand": "Apple",
       "model": "iPhone 13",
       "variant": "512GB",
-      "current": 380000,
-      "currentUrl": "https://web.joongna.com/product/232515704",
+      "current": 320000,
+      "currentUrl": "https://web.joongna.com/product/234472387",
       "safe": 420000,
       "safeUrl": "https://web.joongna.com/product/234927526",
       "safety": "주의 · 안전거래 0회",
@@ -1501,10 +1501,10 @@
       "safe": 120000,
       "safeUrl": "https://web.joongna.com/product/235010168",
       "safety": "안전거래 이력 확인됨",
-      "low6": 210000,
-      "low6Url": "https://web.joongna.com/product/234548894",
-      "avg3": 359667,
-      "n3": 9,
+      "low6": 434000,
+      "low6Url": "https://web.joongna.com/product/233319128",
+      "avg3": 434000,
+      "n3": 4,
       "note": "판매완료 판매 시각은 마지막 수정 시각으로 근사."
     },
     {
@@ -1531,8 +1531,8 @@
       "safe": 300000,
       "safeUrl": "https://web.joongna.com/product/234877695",
       "safety": "주의 · 안전거래 이력 확인불가",
-      "low6": 210000,
-      "low6Url": "https://web.joongna.com/product/233579291",
+      "low6": 180000,
+      "low6Url": "https://web.joongna.com/product/235069444",
       "avg3": 378986,
       "n3": 70,
       "note": "3개월 평균은 중고나라 판매가 차트 기준(모델 전체 구성 혼합, 개별 매물 링크 없음). 판매완료 판매 시각은 마지막 수정 시각으로 근사."
@@ -1571,11 +1571,11 @@
       "brand": "Apple",
       "model": "iPhone 13 Pro",
       "variant": "512GB",
-      "current": 350000,
-      "currentUrl": "https://web.joongna.com/product/233609811",
-      "safe": 399990,
-      "safeUrl": "https://web.joongna.com/product/235039282",
-      "safety": "주의 · 안전거래 0회",
+      "current": 270000,
+      "currentUrl": "https://web.joongna.com/product/234495118",
+      "safe": 270000,
+      "safeUrl": "https://web.joongna.com/product/234495118",
+      "safety": "안전거래 이력 확인됨",
       "low6": 350000,
       "low6Url": "https://web.joongna.com/product/234055080",
       "avg3": 378986,
@@ -1588,13 +1588,13 @@
       "variant": "고장·파손",
       "current": 100000,
       "currentUrl": "https://web.joongna.com/product/234591937",
-      "safe": 270000,
-      "safeUrl": "https://web.joongna.com/product/234495118",
+      "safe": 340000,
+      "safeUrl": "https://web.joongna.com/product/234407227",
       "safety": "주의 · 안전거래 0회",
       "low6": 150000,
       "low6Url": "https://web.joongna.com/product/234120678",
-      "avg3": 235889,
-      "n3": 9,
+      "avg3": 226667,
+      "n3": 6,
       "note": "판매완료 판매 시각은 마지막 수정 시각으로 근사."
     },
     {
@@ -1713,8 +1713,8 @@
       "safety": "주의 · 안전거래 0회",
       "low6": 150000,
       "low6Url": "https://web.joongna.com/product/234619605",
-      "avg3": 278257,
-      "n3": 229,
+      "avg3": 278134,
+      "n3": 230,
       "note": "3개월 평균은 중고나라 판매가 차트 기준(모델 전체 구성 혼합, 개별 매물 링크 없음). 판매완료 판매 시각은 마지막 수정 시각으로 근사."
     },
     {
@@ -1728,8 +1728,8 @@
       "safety": "주의 · 안전거래 이력 확인불가",
       "low6": 220000,
       "low6Url": "https://web.joongna.com/product/234545331",
-      "avg3": 278257,
-      "n3": 229,
+      "avg3": 278134,
+      "n3": 230,
       "note": "3개월 평균은 중고나라 판매가 차트 기준(모델 전체 구성 혼합, 개별 매물 링크 없음). 판매완료 판매 시각은 마지막 수정 시각으로 근사."
     },
     {
@@ -1743,8 +1743,8 @@
       "safety": "주의 · 안전거래 이력 확인불가",
       "low6": 350000,
       "low6Url": "https://web.joongna.com/product/234701281",
-      "avg3": 278257,
-      "n3": 229,
+      "avg3": 278134,
+      "n3": 230,
       "note": "3개월 평균은 중고나라 판매가 차트 기준(모델 전체 구성 혼합, 개별 매물 링크 없음). 판매완료 판매 시각은 마지막 수정 시각으로 근사."
     },
     {
@@ -1766,15 +1766,15 @@
       "brand": "Apple",
       "model": "iPhone 13 mini",
       "variant": "용량 미확인",
-      "current": 180000,
-      "currentUrl": "https://m.bunjang.co.kr/products/463567668",
+      "current": 150000,
+      "currentUrl": "https://web.joongna.com/product/235030428",
       "safe": 185000,
       "safeUrl": "https://web.joongna.com/product/234946196",
-      "safety": "주의 · 안전거래 이력 확인불가",
+      "safety": "주의 · 안전거래 0회",
       "low6": 150000,
       "low6Url": "https://web.joongna.com/product/234616400",
-      "avg3": 278257,
-      "n3": 229,
+      "avg3": 278134,
+      "n3": 230,
       "note": "3개월 평균은 중고나라 판매가 차트 기준(모델 전체 구성 혼합, 개별 매물 링크 없음). 판매완료 판매 시각은 마지막 수정 시각으로 근사."
     },
     {
@@ -1801,21 +1801,21 @@
       "safe": 205000,
       "safeUrl": "https://web.joongna.com/product/234891119",
       "safety": "안전거래 이력 확인됨",
-      "low6": null,
-      "low6Url": null,
+      "low6": 350000,
+      "low6Url": "https://web.joongna.com/product/234286449",
       "avg3": 393211,
       "n3": 19,
-      "note": "3개월 평균은 중고나라 판매가 차트 기준(모델 전체 구성 혼합, 개별 매물 링크 없음). 6개월 판매완료 최저가 표본 미확보"
+      "note": "3개월 평균은 중고나라 판매가 차트 기준(모델 전체 구성 혼합, 개별 매물 링크 없음). 판매완료 판매 시각은 마지막 수정 시각으로 근사."
     },
     {
       "brand": "Apple",
       "model": "iPhone 14",
       "variant": "512GB",
-      "current": 450000,
-      "currentUrl": "https://m.bunjang.co.kr/products/462302680",
+      "current": 400000,
+      "currentUrl": "https://web.joongna.com/product/234957635",
       "safe": 450000,
       "safeUrl": "https://web.joongna.com/product/235064152",
-      "safety": "주의 · 안전거래 이력 확인불가",
+      "safety": "주의 · 안전거래 0회",
       "low6": null,
       "low6Url": null,
       "avg3": 393211,
@@ -1841,11 +1841,11 @@
       "brand": "Apple",
       "model": "iPhone 14",
       "variant": "용량 미확인",
-      "current": 270000,
-      "currentUrl": "https://m.bunjang.co.kr/products/463480642",
+      "current": 220000,
+      "currentUrl": "https://web.joongna.com/product/234667489",
       "safe": 360000,
       "safeUrl": "https://web.joongna.com/product/234834152",
-      "safety": "주의 · 안전거래 이력 확인불가",
+      "safety": "주의 · 안전거래 0회",
       "low6": 170000,
       "low6Url": "https://web.joongna.com/product/234842273",
       "avg3": 393211,
@@ -1863,8 +1863,8 @@
       "safety": "주의 · 안전거래 이력 확인불가",
       "low6": 270000,
       "low6Url": "https://web.joongna.com/product/235000858",
-      "avg3": 496895,
-      "n3": 57,
+      "avg3": 496839,
+      "n3": 56,
       "note": "3개월 평균은 중고나라 판매가 차트 기준(모델 전체 구성 혼합, 개별 매물 링크 없음). 판매완료 판매 시각은 마지막 수정 시각으로 근사."
     },
     {
@@ -1878,23 +1878,23 @@
       "safety": "주의 · 안전거래 0회",
       "low6": 560000,
       "low6Url": "https://m.bunjang.co.kr/products/424791714",
-      "avg3": 496895,
-      "n3": 57,
+      "avg3": 496839,
+      "n3": 56,
       "note": "3개월 평균은 중고나라 판매가 차트 기준(모델 전체 구성 혼합, 개별 매물 링크 없음). 판매완료 판매 시각은 마지막 수정 시각으로 근사."
     },
     {
       "brand": "Apple",
       "model": "iPhone 14 Pro",
       "variant": "256GB",
-      "current": 280000,
+      "current": 300000,
       "currentUrl": "https://m.bunjang.co.kr/products/433915666",
       "safe": 343000,
       "safeUrl": "https://web.joongna.com/product/234777971",
       "safety": "주의 · 안전거래 이력 확인불가",
       "low6": 298000,
       "low6Url": "https://web.joongna.com/product/234543099",
-      "avg3": 496895,
-      "n3": 57,
+      "avg3": 496839,
+      "n3": 56,
       "note": "3개월 평균은 중고나라 판매가 차트 기준(모델 전체 구성 혼합, 개별 매물 링크 없음). 판매완료 판매 시각은 마지막 수정 시각으로 근사."
     },
     {
@@ -1908,8 +1908,8 @@
       "safety": "안전거래 이력 확인됨",
       "low6": 480000,
       "low6Url": "https://web.joongna.com/product/233255937",
-      "avg3": 496895,
-      "n3": 57,
+      "avg3": 496839,
+      "n3": 56,
       "note": "3개월 평균은 중고나라 판매가 차트 기준(모델 전체 구성 혼합, 개별 매물 링크 없음). 판매완료 판매 시각은 마지막 수정 시각으로 근사."
     },
     {
@@ -1938,8 +1938,8 @@
       "safety": "안전거래 이력 확인됨",
       "low6": 220000,
       "low6Url": "https://web.joongna.com/product/234407851",
-      "avg3": 496895,
-      "n3": 57,
+      "avg3": 496839,
+      "n3": 56,
       "note": "3개월 평균은 중고나라 판매가 차트 기준(모델 전체 구성 혼합, 개별 매물 링크 없음). 판매완료 판매 시각은 마지막 수정 시각으로 근사."
     },
     {
@@ -1961,11 +1961,11 @@
       "brand": "Apple",
       "model": "iPhone 14 Pro Max",
       "variant": "1TB",
-      "current": 689000,
-      "currentUrl": "https://m.bunjang.co.kr/products/455310387",
-      "safe": 690000,
-      "safeUrl": "https://web.joongna.com/product/234905155",
-      "safety": "주의 · 안전거래 이력 확인불가",
+      "current": 679000,
+      "currentUrl": "https://web.joongna.com/product/234534390",
+      "safe": 679000,
+      "safeUrl": "https://web.joongna.com/product/234534390",
+      "safety": "안전거래 이력 확인됨",
       "low6": 500000,
       "low6Url": "https://web.joongna.com/product/235078601",
       "avg3": 644696,
@@ -2038,7 +2038,7 @@
       "variant": "128GB",
       "current": 190000,
       "currentUrl": "https://web.joongna.com/product/235092555",
-      "safe": 350000,
+      "safe": 340000,
       "safeUrl": "https://web.joongna.com/product/235095226",
       "safety": "주의 · 안전거래 0회",
       "low6": 280000,
@@ -2051,7 +2051,7 @@
       "brand": "Apple",
       "model": "iPhone 15",
       "variant": "256GB",
-      "current": 380000,
+      "current": 369000,
       "currentUrl": "https://m.bunjang.co.kr/products/461813318",
       "safe": 510000,
       "safeUrl": "https://web.joongna.com/product/235036934",
@@ -2081,11 +2081,11 @@
       "brand": "Apple",
       "model": "iPhone 15",
       "variant": "고장·파손",
-      "current": 350000,
-      "currentUrl": "https://m.bunjang.co.kr/products/463690859",
+      "current": 290000,
+      "currentUrl": "https://web.joongna.com/product/235098329",
       "safe": null,
       "safeUrl": null,
-      "safety": "주의 · 안전거래 이력 확인불가",
+      "safety": "주의 · 안전거래 0회",
       "low6": 160000,
       "low6Url": "https://web.joongna.com/product/233956322",
       "avg3": 322500,
@@ -2096,11 +2096,11 @@
       "brand": "Apple",
       "model": "iPhone 15",
       "variant": "용량 미확인",
-      "current": 420000,
-      "currentUrl": "https://web.joongna.com/product/234814107",
+      "current": 250000,
+      "currentUrl": "https://m.bunjang.co.kr/products/463904201",
       "safe": 420000,
       "safeUrl": "https://web.joongna.com/product/234814107",
-      "safety": "안전거래 이력 확인됨",
+      "safety": "주의 · 안전거래 이력 확인불가",
       "low6": 460000,
       "low6Url": "https://web.joongna.com/product/234918305",
       "avg3": 455000,
@@ -2193,8 +2193,8 @@
       "safety": "주의 · 안전거래 0회",
       "low6": 330000,
       "low6Url": "https://web.joongna.com/product/234258451",
-      "avg3": 635075,
-      "n3": 40,
+      "avg3": 631976,
+      "n3": 42,
       "note": "3개월 평균은 중고나라 판매가 차트 기준(모델 전체 구성 혼합, 개별 매물 링크 없음). 판매완료 판매 시각은 마지막 수정 시각으로 근사."
     },
     {
@@ -2208,8 +2208,8 @@
       "safety": "주의 · 안전거래 이력 확인불가",
       "low6": 640000,
       "low6Url": "https://web.joongna.com/product/234472437",
-      "avg3": 635075,
-      "n3": 40,
+      "avg3": 631976,
+      "n3": 42,
       "note": "3개월 평균은 중고나라 판매가 차트 기준(모델 전체 구성 혼합, 개별 매물 링크 없음). 판매완료 판매 시각은 마지막 수정 시각으로 근사."
     },
     {
@@ -2223,8 +2223,8 @@
       "safety": "안전거래 이력 확인됨",
       "low6": 330000,
       "low6Url": "https://web.joongna.com/product/234026906",
-      "avg3": 635075,
-      "n3": 40,
+      "avg3": 631976,
+      "n3": 42,
       "note": "3개월 평균은 중고나라 판매가 차트 기준(모델 전체 구성 혼합, 개별 매물 링크 없음). 판매완료 판매 시각은 마지막 수정 시각으로 근사."
     },
     {
@@ -2238,8 +2238,8 @@
       "safety": "안전거래 이력 확인됨",
       "low6": 650000,
       "low6Url": "https://web.joongna.com/product/234055531",
-      "avg3": 635075,
-      "n3": 40,
+      "avg3": 631976,
+      "n3": 42,
       "note": "3개월 평균은 중고나라 판매가 차트 기준(모델 전체 구성 혼합, 개별 매물 링크 없음). 판매완료 판매 시각은 마지막 수정 시각으로 근사."
     },
     {
@@ -2268,8 +2268,8 @@
       "safety": "주의 · 안전거래 0회",
       "low6": 380000,
       "low6Url": "https://web.joongna.com/product/235022039",
-      "avg3": 635075,
-      "n3": 40,
+      "avg3": 631976,
+      "n3": 42,
       "note": "3개월 평균은 중고나라 판매가 차트 기준(모델 전체 구성 혼합, 개별 매물 링크 없음). 판매완료 판매 시각은 마지막 수정 시각으로 근사."
     },
     {
@@ -2351,15 +2351,15 @@
       "brand": "Apple",
       "model": "iPhone 16",
       "variant": "128GB",
-      "current": 490000,
-      "currentUrl": "https://m.bunjang.co.kr/products/463778286",
+      "current": 500000,
+      "currentUrl": "https://web.joongna.com/product/234980554",
       "safe": 500000,
       "safeUrl": "https://web.joongna.com/product/235064384",
-      "safety": "주의 · 안전거래 이력 확인불가",
+      "safety": "주의 · 안전거래 0회",
       "low6": 350000,
       "low6Url": "https://web.joongna.com/product/234361792",
-      "avg3": 693600,
-      "n3": 5,
+      "avg3": 673333,
+      "n3": 3,
       "note": "3개월 평균은 중고나라 판매가 차트 기준(모델 전체 구성 혼합, 개별 매물 링크 없음). 판매완료 판매 시각은 마지막 수정 시각으로 근사."
     },
     {
@@ -2373,8 +2373,8 @@
       "safety": "안전거래 이력 확인됨",
       "low6": 450000,
       "low6Url": "https://web.joongna.com/product/234271495",
-      "avg3": 693600,
-      "n3": 5,
+      "avg3": 673333,
+      "n3": 3,
       "note": "3개월 평균은 중고나라 판매가 차트 기준(모델 전체 구성 혼합, 개별 매물 링크 없음). 판매완료 판매 시각은 마지막 수정 시각으로 근사."
     },
     {
@@ -2388,8 +2388,8 @@
       "safety": "주의 · 안전거래 이력 확인불가",
       "low6": 780000,
       "low6Url": "https://web.joongna.com/product/234064406",
-      "avg3": 693600,
-      "n3": 5,
+      "avg3": 673333,
+      "n3": 3,
       "note": "3개월 평균은 중고나라 판매가 차트 기준(모델 전체 구성 혼합, 개별 매물 링크 없음). 판매완료 판매 시각은 마지막 수정 시각으로 근사."
     },
     {
@@ -2418,8 +2418,8 @@
       "safety": "주의 · 안전거래 0회",
       "low6": 690000,
       "low6Url": "https://web.joongna.com/product/233870343",
-      "avg3": 693600,
-      "n3": 5,
+      "avg3": 673333,
+      "n3": 3,
       "note": "3개월 평균은 중고나라 판매가 차트 기준(모델 전체 구성 혼합, 개별 매물 링크 없음). 판매완료 판매 시각은 마지막 수정 시각으로 근사."
     },
     {
@@ -2508,8 +2508,8 @@
       "safety": "안전거래 이력 확인됨",
       "low6": 550000,
       "low6Url": "https://web.joongna.com/product/234333211",
-      "avg3": 804943,
-      "n3": 35,
+      "avg3": 806750,
+      "n3": 36,
       "note": "3개월 평균은 중고나라 판매가 차트 기준(모델 전체 구성 혼합, 개별 매물 링크 없음). 판매완료 판매 시각은 마지막 수정 시각으로 근사."
     },
     {
@@ -2523,23 +2523,23 @@
       "safety": "주의 · 안전거래 이력 확인불가",
       "low6": 895000,
       "low6Url": "https://web.joongna.com/product/234824339",
-      "avg3": 804943,
-      "n3": 35,
+      "avg3": 806750,
+      "n3": 36,
       "note": "3개월 평균은 중고나라 판매가 차트 기준(모델 전체 구성 혼합, 개별 매물 링크 없음). 판매완료 판매 시각은 마지막 수정 시각으로 근사."
     },
     {
       "brand": "Apple",
       "model": "iPhone 16 Pro",
       "variant": "256GB",
-      "current": 400000,
-      "currentUrl": "https://web.joongna.com/product/235094829",
+      "current": 300000,
+      "currentUrl": "https://web.joongna.com/product/235101073",
       "safe": 560000,
       "safeUrl": "https://web.joongna.com/product/234936187",
       "safety": "주의 · 안전거래 0회",
       "low6": 530000,
       "low6Url": "https://web.joongna.com/product/234435866",
-      "avg3": 804943,
-      "n3": 35,
+      "avg3": 806750,
+      "n3": 36,
       "note": "3개월 평균은 중고나라 판매가 차트 기준(모델 전체 구성 혼합, 개별 매물 링크 없음). 판매완료 판매 시각은 마지막 수정 시각으로 근사."
     },
     {
@@ -2553,8 +2553,8 @@
       "safety": "안전거래 이력 확인됨",
       "low6": 600000,
       "low6Url": "https://web.joongna.com/product/234603676",
-      "avg3": 804943,
-      "n3": 35,
+      "avg3": 806750,
+      "n3": 36,
       "note": "3개월 평균은 중고나라 판매가 차트 기준(모델 전체 구성 혼합, 개별 매물 링크 없음). 판매완료 판매 시각은 마지막 수정 시각으로 근사."
     },
     {
@@ -2583,8 +2583,8 @@
       "safety": "주의 · 안전거래 0회",
       "low6": 640000,
       "low6Url": "https://web.joongna.com/product/234946848",
-      "avg3": 804943,
-      "n3": 35,
+      "avg3": 806750,
+      "n3": 36,
       "note": "3개월 평균은 중고나라 판매가 차트 기준(모델 전체 구성 혼합, 개별 매물 링크 없음). 판매완료 판매 시각은 마지막 수정 시각으로 근사."
     },
     {
@@ -2598,23 +2598,23 @@
       "safety": "주의 · 안전거래 이력 확인불가",
       "low6": 1000000,
       "low6Url": "https://web.joongna.com/product/233473027",
-      "avg3": 1066307,
-      "n3": 179,
+      "avg3": 1065106,
+      "n3": 180,
       "note": "3개월 평균은 중고나라 판매가 차트 기준(모델 전체 구성 혼합, 개별 매물 링크 없음). 판매완료 판매 시각은 마지막 수정 시각으로 근사."
     },
     {
       "brand": "Apple",
       "model": "iPhone 16 Pro Max",
       "variant": "256GB",
-      "current": 450000,
-      "currentUrl": "https://web.joongna.com/product/235062539",
+      "current": 650000,
+      "currentUrl": "https://m.bunjang.co.kr/products/459128333",
       "safe": 750000,
       "safeUrl": "https://web.joongna.com/product/234858993",
-      "safety": "주의 · 안전거래 0회",
+      "safety": "주의 · 안전거래 이력 확인불가",
       "low6": 700000,
       "low6Url": "https://web.joongna.com/product/234581409",
-      "avg3": 1066307,
-      "n3": 179,
+      "avg3": 1065106,
+      "n3": 180,
       "note": "3개월 평균은 중고나라 판매가 차트 기준(모델 전체 구성 혼합, 개별 매물 링크 없음). 판매완료 판매 시각은 마지막 수정 시각으로 근사."
     },
     {
@@ -2626,10 +2626,10 @@
       "safe": 880000,
       "safeUrl": "https://web.joongna.com/product/234794928",
       "safety": "안전거래 이력 확인됨",
-      "low6": 900000,
-      "low6Url": "https://web.joongna.com/product/233850527",
-      "avg3": 1066307,
-      "n3": 179,
+      "low6": 850000,
+      "low6Url": "https://web.joongna.com/product/235000206",
+      "avg3": 1065106,
+      "n3": 180,
       "note": "3개월 평균은 중고나라 판매가 차트 기준(모델 전체 구성 혼합, 개별 매물 링크 없음). 판매완료 판매 시각은 마지막 수정 시각으로 근사."
     },
     {
@@ -2658,8 +2658,8 @@
       "safety": "주의 · 안전거래 이력 확인불가",
       "low6": 650000,
       "low6Url": "https://web.joongna.com/product/234234693",
-      "avg3": 1066307,
-      "n3": 179,
+      "avg3": 1065106,
+      "n3": 180,
       "note": "3개월 평균은 중고나라 판매가 차트 기준(모델 전체 구성 혼합, 개별 매물 링크 없음). 판매완료 판매 시각은 마지막 수정 시각으로 근사."
     },
     {
@@ -2669,7 +2669,7 @@
       "current": 450000,
       "currentUrl": "https://m.bunjang.co.kr/products/463527225",
       "safe": 610000,
-      "safeUrl": "https://web.joongna.com/product/234445466",
+      "safeUrl": "https://web.joongna.com/product/234471346",
       "safety": "주의 · 안전거래 이력 확인불가",
       "low6": 350000,
       "low6Url": "https://web.joongna.com/product/234052912",
@@ -2748,23 +2748,23 @@
       "safety": "주의 · 안전거래 이력 확인불가",
       "low6": 600000,
       "low6Url": "https://web.joongna.com/product/234343879",
-      "avg3": 1025714,
-      "n3": 7,
+      "avg3": 1010000,
+      "n3": 6,
       "note": "3개월 평균은 중고나라 판매가 차트 기준(모델 전체 구성 혼합, 개별 매물 링크 없음). 판매완료 판매 시각은 마지막 수정 시각으로 근사."
     },
     {
       "brand": "Apple",
       "model": "iPhone 17",
       "variant": "512GB",
-      "current": 930000,
-      "currentUrl": "https://m.bunjang.co.kr/products/463378361",
+      "current": 880000,
+      "currentUrl": "https://m.bunjang.co.kr/products/463876109",
       "safe": 930000,
       "safeUrl": "https://web.joongna.com/product/235050544",
       "safety": "주의 · 안전거래 이력 확인불가",
       "low6": 720000,
       "low6Url": "https://web.joongna.com/product/233698280",
-      "avg3": 1025714,
-      "n3": 7,
+      "avg3": 1010000,
+      "n3": 6,
       "note": "3개월 평균은 중고나라 판매가 차트 기준(모델 전체 구성 혼합, 개별 매물 링크 없음). 판매완료 판매 시각은 마지막 수정 시각으로 근사."
     },
     {
@@ -2793,8 +2793,8 @@
       "safety": "주의 · 안전거래 0회",
       "low6": 740000,
       "low6Url": "https://web.joongna.com/product/234288038",
-      "avg3": 1025714,
-      "n3": 7,
+      "avg3": 1010000,
+      "n3": 6,
       "note": "3개월 평균은 중고나라 판매가 차트 기준(모델 전체 구성 혼합, 개별 매물 링크 없음). 판매완료 판매 시각은 마지막 수정 시각으로 근사."
     },
     {
@@ -2808,8 +2808,8 @@
       "safety": "주의 · 안전거래 0회",
       "low6": 1350000,
       "low6Url": "https://web.joongna.com/product/232689852",
-      "avg3": 1320404,
-      "n3": 52,
+      "avg3": 1301688,
+      "n3": 51,
       "note": "3개월 평균은 중고나라 판매가 차트 기준(모델 전체 구성 혼합, 개별 매물 링크 없음). 판매완료 판매 시각은 마지막 수정 시각으로 근사."
     },
     {
@@ -2823,8 +2823,8 @@
       "safety": "주의 · 안전거래 이력 확인불가",
       "low6": 800000,
       "low6Url": "https://web.joongna.com/product/234213820",
-      "avg3": 1320404,
-      "n3": 52,
+      "avg3": 1301688,
+      "n3": 51,
       "note": "3개월 평균은 중고나라 판매가 차트 기준(모델 전체 구성 혼합, 개별 매물 링크 없음). 판매완료 판매 시각은 마지막 수정 시각으로 근사."
     },
     {
@@ -2836,10 +2836,10 @@
       "safe": 250000,
       "safeUrl": "https://web.joongna.com/product/234451867",
       "safety": "안전거래 이력 확인됨",
-      "low6": 1150000,
-      "low6Url": "https://web.joongna.com/product/234390322",
-      "avg3": 1320404,
-      "n3": 52,
+      "low6": 950000,
+      "low6Url": "https://web.joongna.com/product/234922779",
+      "avg3": 1301688,
+      "n3": 51,
       "note": "3개월 평균은 중고나라 판매가 차트 기준(모델 전체 구성 혼합, 개별 매물 링크 없음). 판매완료 판매 시각은 마지막 수정 시각으로 근사."
     },
     {
@@ -2868,8 +2868,8 @@
       "safety": "주의 · 안전거래 0회",
       "low6": 700000,
       "low6Url": "https://web.joongna.com/product/233999668",
-      "avg3": 1320404,
-      "n3": 52,
+      "avg3": 1301688,
+      "n3": 51,
       "note": "3개월 평균은 중고나라 판매가 차트 기준(모델 전체 구성 혼합, 개별 매물 링크 없음). 판매완료 판매 시각은 마지막 수정 시각으로 근사."
     },
     {
@@ -3028,8 +3028,8 @@
       "variant": "1TB",
       "current": 1800000,
       "currentUrl": "https://m.bunjang.co.kr/products/463743996",
-      "safe": 2300000,
-      "safeUrl": "https://web.joongna.com/product/234884477",
+      "safe": 2200000,
+      "safeUrl": "https://web.joongna.com/product/235050711",
       "safety": "주의 · 안전거래 이력 확인불가",
       "low6": 2450000,
       "low6Url": "https://web.joongna.com/product/234608341",
@@ -3046,8 +3046,8 @@
       "safe": 1330000,
       "safeUrl": "https://web.joongna.com/product/234905405",
       "safety": "주의 · 안전거래 이력 확인불가",
-      "low6": 1500000,
-      "low6Url": "https://web.joongna.com/product/234630993",
+      "low6": 1400000,
+      "low6Url": "https://web.joongna.com/product/235013522",
       "avg3": 1772154,
       "n3": 39,
       "note": "3개월 평균은 중고나라 판매가 차트 기준(모델 전체 구성 혼합, 개별 매물 링크 없음). 판매완료 판매 시각은 마지막 수정 시각으로 근사."
@@ -3213,8 +3213,8 @@
       "safety": "주의 · 안전거래 0회",
       "low6": 950000,
       "low6Url": "https://web.joongna.com/product/234271801",
-      "avg3": 887743,
-      "n3": 148,
+      "avg3": 886639,
+      "n3": 147,
       "note": "3개월 평균은 중고나라 판매가 차트 기준(모델 전체 구성 혼합, 개별 매물 링크 없음). 판매완료 판매 시각은 마지막 수정 시각으로 근사."
     },
     {
@@ -3228,8 +3228,8 @@
       "safety": "안전거래 이력 확인됨",
       "low6": 440000,
       "low6Url": "https://web.joongna.com/product/233530533",
-      "avg3": 887743,
-      "n3": 148,
+      "avg3": 886639,
+      "n3": 147,
       "note": "3개월 평균은 중고나라 판매가 차트 기준(모델 전체 구성 혼합, 개별 매물 링크 없음). 판매완료 판매 시각은 마지막 수정 시각으로 근사."
     },
     {
@@ -3243,8 +3243,8 @@
       "safety": "안전거래 이력 확인됨",
       "low6": 740000,
       "low6Url": "https://web.joongna.com/product/233799927",
-      "avg3": 887743,
-      "n3": 148,
+      "avg3": 886639,
+      "n3": 147,
       "note": "3개월 평균은 중고나라 판매가 차트 기준(모델 전체 구성 혼합, 개별 매물 링크 없음). 판매완료 판매 시각은 마지막 수정 시각으로 근사."
     },
     {
@@ -3273,8 +3273,8 @@
       "safety": "주의 · 안전거래 이력 확인불가",
       "low6": 790000,
       "low6Url": "https://web.joongna.com/product/233925786",
-      "avg3": 887743,
-      "n3": 148,
+      "avg3": 886639,
+      "n3": 147,
       "note": "3개월 평균은 중고나라 판매가 차트 기준(모델 전체 구성 혼합, 개별 매물 링크 없음). 판매완료 판매 시각은 마지막 수정 시각으로 근사."
     },
     {
@@ -3296,8 +3296,8 @@
       "brand": "Apple",
       "model": "iPhone Duo",
       "variant": "256GB",
-      "current": 2200000,
-      "currentUrl": "https://m.bunjang.co.kr/products/462494608",
+      "current": 2250000,
+      "currentUrl": "https://m.bunjang.co.kr/products/463685517",
       "safe": 2300000,
       "safeUrl": "https://web.joongna.com/product/235031313",
       "safety": "주의 · 안전거래 이력 확인불가",
@@ -3453,8 +3453,8 @@
       "safety": "주의 · 안전거래 0회",
       "low6": 850000,
       "low6Url": "https://m.bunjang.co.kr/products/423082348",
-      "avg3": 868511,
-      "n3": 45,
+      "avg3": 867795,
+      "n3": 44,
       "note": "3개월 평균은 중고나라 판매가 차트 기준(모델 전체 구성 혼합, 개별 매물 링크 없음). 판매완료 판매 시각은 마지막 수정 시각으로 근사."
     },
     {
@@ -3628,8 +3628,8 @@
       "variant": "바디",
       "current": 2470000,
       "currentUrl": "https://m.bunjang.co.kr/products/207201566",
-      "safe": 2530000,
-      "safeUrl": "https://web.joongna.com/product/235096145",
+      "safe": 2800000,
+      "safeUrl": "https://web.joongna.com/product/230536299",
       "safety": "주의 · 안전거래 이력 확인불가",
       "low6": 2700000,
       "low6Url": "https://web.joongna.com/product/234159302",
@@ -3778,8 +3778,8 @@
       "variant": "플라이 모어",
       "current": 2550000,
       "currentUrl": "https://m.bunjang.co.kr/products/450558540",
-      "safe": 2550000,
-      "safeUrl": "https://web.joongna.com/product/235027742",
+      "safe": 2750000,
+      "safeUrl": "https://web.joongna.com/product/233538437",
       "safety": "주의 · 안전거래 이력 확인불가",
       "low6": 2000000,
       "low6Url": "https://web.joongna.com/product/235012769",
@@ -3813,8 +3813,8 @@
       "safety": "주의 · 안전거래 이력 확인불가",
       "low6": 700000,
       "low6Url": "https://web.joongna.com/product/233950946",
-      "avg3": 1094333,
-      "n3": 30,
+      "avg3": 1098000,
+      "n3": 35,
       "note": "3개월 평균은 중고나라 판매가 차트 기준(모델 전체 구성 혼합, 개별 매물 링크 없음). 판매완료 판매 시각은 마지막 수정 시각으로 근사."
     },
     {
@@ -3828,8 +3828,8 @@
       "safety": "안전거래 이력 확인됨",
       "low6": 800000,
       "low6Url": "https://web.joongna.com/product/233909670",
-      "avg3": 1094333,
-      "n3": 30,
+      "avg3": 1098000,
+      "n3": 35,
       "note": "3개월 평균은 중고나라 판매가 차트 기준(모델 전체 구성 혼합, 개별 매물 링크 없음). 판매완료 판매 시각은 마지막 수정 시각으로 근사."
     },
     {
@@ -3903,8 +3903,8 @@
       "safety": "현재 판매중 정상 후보 없음",
       "low6": null,
       "low6Url": null,
-      "avg3": 414658,
-      "n3": 38,
+      "avg3": 409057,
+      "n3": 35,
       "note": "3개월 평균은 중고나라 판매가 차트 기준(모델 전체 구성 혼합, 개별 매물 링크 없음). 6개월 판매완료 최저가 표본 미확보"
     },
     {
@@ -3933,8 +3933,8 @@
       "safety": "안전거래 이력 확인됨",
       "low6": 360000,
       "low6Url": "https://web.joongna.com/product/232606273",
-      "avg3": 414658,
-      "n3": 38,
+      "avg3": 409057,
+      "n3": 35,
       "note": "3개월 평균은 중고나라 판매가 차트 기준(모델 전체 구성 혼합, 개별 매물 링크 없음). 판매완료 판매 시각은 마지막 수정 시각으로 근사."
     },
     {
@@ -3948,8 +3948,8 @@
       "safety": "현재 판매중 정상 후보 없음",
       "low6": 350000,
       "low6Url": "https://m.bunjang.co.kr/products/431188651",
-      "avg3": 414658,
-      "n3": 38,
+      "avg3": 409057,
+      "n3": 35,
       "note": "3개월 평균은 중고나라 판매가 차트 기준(모델 전체 구성 혼합, 개별 매물 링크 없음). 판매완료 판매 시각은 마지막 수정 시각으로 근사."
     },
     {
@@ -4023,8 +4023,8 @@
       "safety": "현재 판매중 정상 후보 없음",
       "low6": 290000,
       "low6Url": "https://web.joongna.com/product/233990478",
-      "avg3": 355000,
-      "n3": 2,
+      "avg3": 290000,
+      "n3": 1,
       "note": "판매완료 판매 시각은 마지막 수정 시각으로 근사."
     },
     {
@@ -4721,8 +4721,8 @@
       "brand": "Meta",
       "model": "Meta Quest 3",
       "variant": "기본",
-      "current": 340000,
-      "currentUrl": "https://web.joongna.com/product/235092303",
+      "current": 470000,
+      "currentUrl": "https://web.joongna.com/product/234776564",
       "safe": 600000,
       "safeUrl": "https://web.joongna.com/product/234801555",
       "safety": "주의 · 안전거래 0회",
@@ -4738,13 +4738,13 @@
       "variant": "12GB",
       "current": 350000,
       "currentUrl": "https://m.bunjang.co.kr/products/440626004",
-      "safe": 355000,
-      "safeUrl": "https://web.joongna.com/product/235095921",
+      "safe": 370000,
+      "safeUrl": "https://web.joongna.com/product/233636310",
       "safety": "주의 · 안전거래 이력 확인불가",
       "low6": 250000,
       "low6Url": "https://web.joongna.com/product/234446852",
-      "avg3": 345294,
-      "n3": 34,
+      "avg3": 364886,
+      "n3": 44,
       "note": "3개월 평균은 중고나라 판매가 차트 기준(모델 전체 구성 혼합, 개별 매물 링크 없음). 판매완료 판매 시각은 마지막 수정 시각으로 근사."
     },
     {
@@ -4758,8 +4758,8 @@
       "safety": "주의 · 안전거래 0회",
       "low6": 350000,
       "low6Url": "https://web.joongna.com/product/234579449",
-      "avg3": 345294,
-      "n3": 34,
+      "avg3": 364886,
+      "n3": 44,
       "note": "3개월 평균은 중고나라 판매가 차트 기준(모델 전체 구성 혼합, 개별 매물 링크 없음). 판매완료 판매 시각은 마지막 수정 시각으로 근사."
     },
     {
@@ -4818,8 +4818,8 @@
       "safety": "주의 · 안전거래 0회",
       "low6": 220000,
       "low6Url": "https://web.joongna.com/product/234462178",
-      "avg3": 349202,
-      "n3": 54,
+      "avg3": 349216,
+      "n3": 55,
       "note": "3개월 평균은 중고나라 판매가 차트 기준(모델 전체 구성 혼합, 개별 매물 링크 없음). 판매완료 판매 시각은 마지막 수정 시각으로 근사."
     },
     {
@@ -4848,8 +4848,8 @@
       "safety": "주의 · 안전거래 이력 확인불가",
       "low6": 315000,
       "low6Url": "https://web.joongna.com/product/233366513",
-      "avg3": 487813,
-      "n3": 107,
+      "avg3": 488925,
+      "n3": 106,
       "note": "3개월 평균은 중고나라 판매가 차트 기준(모델 전체 구성 혼합, 개별 매물 링크 없음). 판매완료 판매 시각은 마지막 수정 시각으로 근사."
     },
     {
@@ -4863,8 +4863,8 @@
       "safety": "현재 판매중 정상 후보 없음",
       "low6": 450000,
       "low6Url": "https://web.joongna.com/product/234088083",
-      "avg3": 487813,
-      "n3": 107,
+      "avg3": 488925,
+      "n3": 106,
       "note": "3개월 평균은 중고나라 판매가 차트 기준(모델 전체 구성 혼합, 개별 매물 링크 없음). 판매완료 판매 시각은 마지막 수정 시각으로 근사."
     },
     {
@@ -4893,8 +4893,8 @@
       "safety": "주의 · 안전거래 0회",
       "low6": 400000,
       "low6Url": "https://web.joongna.com/product/233635128",
-      "avg3": 647188,
-      "n3": 64,
+      "avg3": 646308,
+      "n3": 65,
       "note": "3개월 평균은 중고나라 판매가 차트 기준(모델 전체 구성 혼합, 개별 매물 링크 없음). 판매완료 판매 시각은 마지막 수정 시각으로 근사."
     },
     {
@@ -4946,15 +4946,15 @@
       "brand": "NVIDIA",
       "model": "RTX 4060",
       "variant": "8GB",
-      "current": 400000,
-      "currentUrl": "https://web.joongna.com/product/235087634",
-      "safe": 400000,
-      "safeUrl": "https://web.joongna.com/product/235087634",
-      "safety": "안전거래 이력 확인됨",
+      "current": 428000,
+      "currentUrl": "https://m.bunjang.co.kr/products/463878608",
+      "safe": 450000,
+      "safeUrl": "https://web.joongna.com/product/234966219",
+      "safety": "주의 · 안전거래 이력 확인불가",
       "low6": 360000,
       "low6Url": "https://web.joongna.com/product/234815516",
-      "avg3": 1076454,
-      "n3": 67,
+      "avg3": 1036870,
+      "n3": 66,
       "note": "3개월 평균은 중고나라 판매가 차트 기준(모델 전체 구성 혼합, 개별 매물 링크 없음). 판매완료 판매 시각은 마지막 수정 시각으로 근사."
     },
     {
@@ -5021,14 +5021,14 @@
       "brand": "NVIDIA",
       "model": "RTX 4070",
       "variant": "12GB",
-      "current": 650000,
-      "currentUrl": "https://web.joongna.com/product/235045389",
-      "safe": 650000,
-      "safeUrl": "https://web.joongna.com/product/235045389",
+      "current": 750000,
+      "currentUrl": "https://web.joongna.com/product/235080218",
+      "safe": 750000,
+      "safeUrl": "https://web.joongna.com/product/235080218",
       "safety": "안전거래 이력 확인됨",
       "low6": 620000,
       "low6Url": "https://web.joongna.com/product/232857160",
-      "avg3": 1104698,
+      "avg3": 1092457,
       "n3": 58,
       "note": "3개월 평균은 중고나라 판매가 차트 기준(모델 전체 구성 혼합, 개별 매물 링크 없음). 판매완료 판매 시각은 마지막 수정 시각으로 근사."
     },
@@ -5148,8 +5148,8 @@
       "safety": "주의 · 안전거래 0회",
       "low6": 830000,
       "low6Url": "https://web.joongna.com/product/233735018",
-      "avg3": 1525952,
-      "n3": 42,
+      "avg3": 1520435,
+      "n3": 46,
       "note": "3개월 평균은 중고나라 판매가 차트 기준(모델 전체 구성 혼합, 개별 매물 링크 없음). 판매완료 판매 시각은 마지막 수정 시각으로 근사."
     },
     {
@@ -5208,8 +5208,8 @@
       "safety": "주의 · 안전거래 0회",
       "low6": 3000000,
       "low6Url": "https://m.bunjang.co.kr/products/421512503",
-      "avg3": 4196431,
-      "n3": 72,
+      "avg3": 4175247,
+      "n3": 73,
       "note": "3개월 평균은 중고나라 판매가 차트 기준(모델 전체 구성 혼합, 개별 매물 링크 없음). 판매완료 판매 시각은 마지막 수정 시각으로 근사."
     },
     {
@@ -5238,8 +5238,8 @@
       "safety": "주의 · 안전거래 0회",
       "low6": 395000,
       "low6Url": "https://web.joongna.com/product/235077264",
-      "avg3": 564737,
-      "n3": 38,
+      "avg3": 563846,
+      "n3": 39,
       "note": "3개월 평균은 중고나라 판매가 차트 기준(모델 전체 구성 혼합, 개별 매물 링크 없음). 판매완료 판매 시각은 마지막 수정 시각으로 근사."
     },
     {
@@ -5261,15 +5261,15 @@
       "brand": "NVIDIA",
       "model": "RTX 5060 Ti",
       "variant": "16GB",
-      "current": 880000,
-      "currentUrl": "https://web.joongna.com/product/234900322",
+      "current": 970000,
+      "currentUrl": "https://m.bunjang.co.kr/products/463594842",
       "safe": 1050000,
       "safeUrl": "https://web.joongna.com/product/235090786",
-      "safety": "주의 · 안전거래 0회",
+      "safety": "주의 · 안전거래 이력 확인불가",
       "low6": 870000,
       "low6Url": "https://web.joongna.com/product/234443187",
-      "avg3": 769214,
-      "n3": 132,
+      "avg3": 770124,
+      "n3": 131,
       "note": "3개월 평균은 중고나라 판매가 차트 기준(모델 전체 구성 혼합, 개별 매물 링크 없음). 판매완료 판매 시각은 마지막 수정 시각으로 근사."
     },
     {
@@ -5283,8 +5283,8 @@
       "safety": "주의 · 안전거래 0회",
       "low6": 580000,
       "low6Url": "https://web.joongna.com/product/234466909",
-      "avg3": 769214,
-      "n3": 132,
+      "avg3": 770124,
+      "n3": 131,
       "note": "3개월 평균은 중고나라 판매가 차트 기준(모델 전체 구성 혼합, 개별 매물 링크 없음). 판매완료 판매 시각은 마지막 수정 시각으로 근사."
     },
     {
@@ -5308,13 +5308,13 @@
       "variant": "12GB",
       "current": 900000,
       "currentUrl": "https://web.joongna.com/product/234718127",
-      "safe": 1150000,
-      "safeUrl": "https://web.joongna.com/product/234746054",
+      "safe": 1050000,
+      "safeUrl": "https://web.joongna.com/product/234809106",
       "safety": "주의 · 안전거래 0회",
       "low6": 700000,
       "low6Url": "https://web.joongna.com/product/233495979",
-      "avg3": 1232581,
-      "n3": 31,
+      "avg3": 1240122,
+      "n3": 41,
       "note": "3개월 평균은 중고나라 판매가 차트 기준(모델 전체 구성 혼합, 개별 매물 링크 없음). 판매완료 판매 시각은 마지막 수정 시각으로 근사."
     },
     {
@@ -5366,15 +5366,15 @@
       "brand": "NVIDIA",
       "model": "RTX 5080",
       "variant": "16GB",
-      "current": 1260000,
-      "currentUrl": "https://web.joongna.com/product/234356100",
+      "current": 1800000,
+      "currentUrl": "https://m.bunjang.co.kr/products/416909114",
       "safe": 1900000,
       "safeUrl": "https://web.joongna.com/product/234648930",
-      "safety": "주의 · 안전거래 0회",
+      "safety": "주의 · 안전거래 이력 확인불가",
       "low6": 1435000,
       "low6Url": "https://web.joongna.com/product/232228633",
-      "avg3": 3122255,
-      "n3": 55,
+      "avg3": 3091962,
+      "n3": 53,
       "note": "3개월 평균은 중고나라 판매가 차트 기준(모델 전체 구성 혼합, 개별 매물 링크 없음). 판매완료 판매 시각은 마지막 수정 시각으로 근사."
     },
     {
@@ -5448,8 +5448,8 @@
       "safety": "주의 · 안전거래 이력 확인불가",
       "low6": 1750000,
       "low6Url": "https://web.joongna.com/product/230367543",
-      "avg3": 1863500,
-      "n3": 60,
+      "avg3": 1867966,
+      "n3": 59,
       "note": "3개월 평균은 중고나라 판매가 차트 기준(모델 전체 구성 혼합, 개별 매물 링크 없음). 판매완료 판매 시각은 마지막 수정 시각으로 근사."
     },
     {
@@ -5478,8 +5478,8 @@
       "safety": "안전거래 이력 확인됨",
       "low6": 330000,
       "low6Url": "https://web.joongna.com/product/233468618",
-      "avg3": 547800,
-      "n3": 165,
+      "avg3": 547512,
+      "n3": 166,
       "note": "3개월 평균은 중고나라 판매가 차트 기준(모델 전체 구성 혼합, 개별 매물 링크 없음). 판매완료 판매 시각은 마지막 수정 시각으로 근사."
     },
     {
@@ -5508,8 +5508,8 @@
       "safety": "주의 · 안전거래 이력 확인불가",
       "low6": 80000,
       "low6Url": "https://web.joongna.com/product/234607889",
-      "avg3": 133740,
-      "n3": 100,
+      "avg3": 134141,
+      "n3": 99,
       "note": "3개월 평균은 중고나라 판매가 차트 기준(모델 전체 구성 혼합, 개별 매물 링크 없음). 판매완료 판매 시각은 마지막 수정 시각으로 근사."
     },
     {
@@ -5531,15 +5531,15 @@
       "brand": "Nintendo",
       "model": "Nintendo Switch OLED",
       "variant": "본체",
-      "current": 148000,
-      "currentUrl": "https://m.bunjang.co.kr/products/463396239",
+      "current": 123456,
+      "currentUrl": "https://web.joongna.com/product/234682264",
       "safe": 150000,
       "safeUrl": "https://web.joongna.com/product/233797322",
-      "safety": "주의 · 안전거래 이력 확인불가",
+      "safety": "주의 · 안전거래 0회",
       "low6": 110000,
       "low6Url": "https://web.joongna.com/product/234625113",
-      "avg3": 242406,
-      "n3": 215,
+      "avg3": 242395,
+      "n3": 216,
       "note": "3개월 평균은 중고나라 판매가 차트 기준(모델 전체 구성 혼합, 개별 매물 링크 없음). 판매완료 판매 시각은 마지막 수정 시각으로 근사."
     },
     {
@@ -5718,8 +5718,8 @@
       "safety": "안전거래 이력 확인됨",
       "low6": 990000,
       "low6Url": "https://m.bunjang.co.kr/products/427008868",
-      "avg3": 1526250,
-      "n3": 52,
+      "avg3": 1525755,
+      "n3": 53,
       "note": "3개월 평균은 중고나라 판매가 차트 기준(모델 전체 구성 혼합, 개별 매물 링크 없음). 판매완료 판매 시각은 마지막 수정 시각으로 근사."
     },
     {
@@ -5778,8 +5778,8 @@
       "safety": "안전거래 이력 확인됨",
       "low6": 1200000,
       "low6Url": "https://web.joongna.com/product/232940877",
-      "avg3": 1629318,
-      "n3": 66,
+      "avg3": 1619638,
+      "n3": 69,
       "note": "3개월 평균은 중고나라 판매가 차트 기준(모델 전체 구성 혼합, 개별 매물 링크 없음). 판매완료 판매 시각은 마지막 수정 시각으로 근사."
     },
     {
@@ -5801,8 +5801,8 @@
       "brand": "RICOH",
       "model": "Ricoh GR IIIx",
       "variant": "일반형",
-      "current": 1000000,
-      "currentUrl": "https://web.joongna.com/product/235092642",
+      "current": 1330000,
+      "currentUrl": "https://web.joongna.com/product/234927380",
       "safe": 1550000,
       "safeUrl": "https://web.joongna.com/product/234656395",
       "safety": "주의 · 안전거래 0회",
@@ -5861,15 +5861,15 @@
       "brand": "SONY",
       "model": "PlayStation 5",
       "variant": "디스크",
-      "current": 330000,
-      "currentUrl": "https://web.joongna.com/product/235085903",
-      "safe": 390000,
-      "safeUrl": "https://web.joongna.com/product/234952769",
-      "safety": "주의 · 안전거래 0회",
+      "current": 300000,
+      "currentUrl": "https://web.joongna.com/product/235050122",
+      "safe": 300000,
+      "safeUrl": "https://web.joongna.com/product/235050122",
+      "safety": "안전거래 이력 확인됨",
       "low6": 330000,
       "low6Url": "https://web.joongna.com/product/235000666",
-      "avg3": 653899,
-      "n3": 491,
+      "avg3": 653993,
+      "n3": 492,
       "note": "판매완료 판매 시각은 마지막 수정 시각으로 근사."
     },
     {
@@ -5883,8 +5883,8 @@
       "safety": "안전거래 이력 확인됨",
       "low6": 350000,
       "low6Url": "https://web.joongna.com/product/232981196",
-      "avg3": 680895,
-      "n3": 172,
+      "avg3": 681786,
+      "n3": 173,
       "note": "판매완료 판매 시각은 마지막 수정 시각으로 근사."
     },
     {
@@ -5906,11 +5906,11 @@
       "brand": "SONY",
       "model": "PlayStation 5 Pro",
       "variant": "기본",
-      "current": 620000,
-      "currentUrl": "https://web.joongna.com/product/235092477",
-      "safe": 1400000,
-      "safeUrl": "https://web.joongna.com/product/235059226",
-      "safety": "주의 · 안전거래 0회",
+      "current": 1050000,
+      "currentUrl": "https://m.bunjang.co.kr/products/455189407",
+      "safe": 1340000,
+      "safeUrl": "https://web.joongna.com/product/235100610",
+      "safety": "주의 · 안전거래 이력 확인불가",
       "low6": 950000,
       "low6Url": "https://web.joongna.com/product/233049027",
       "avg3": 1366690,
@@ -5938,7 +5938,7 @@
       "variant": "바디",
       "current": 180000,
       "currentUrl": "https://m.bunjang.co.kr/products/450936872",
-      "safe": 3600000,
+      "safe": 3550000,
       "safeUrl": "https://web.joongna.com/product/235074432",
       "safety": "주의 · 안전거래 이력 확인불가",
       "low6": 3200000,
@@ -5998,7 +5998,7 @@
       "variant": "본체",
       "current": 520000,
       "currentUrl": "https://web.joongna.com/product/229414417",
-      "safe": 1150000,
+      "safe": 1100000,
       "safeUrl": "https://web.joongna.com/product/234874859",
       "safety": "주의 · 안전거래 0회",
       "low6": 950000,
@@ -6026,7 +6026,7 @@
       "brand": "SONY",
       "model": "Sony WF-1000XM5",
       "variant": "기본",
-      "current": 110000,
+      "current": 100000,
       "currentUrl": "https://m.bunjang.co.kr/products/463216605",
       "safe": 135000,
       "safeUrl": "https://web.joongna.com/product/235025021",
@@ -6058,8 +6058,8 @@
       "variant": "완제품",
       "current": 270000,
       "currentUrl": "https://web.joongna.com/product/234785299",
-      "safe": 275000,
-      "safeUrl": "https://web.joongna.com/product/235058505",
+      "safe": 300000,
+      "safeUrl": "https://web.joongna.com/product/234699844",
       "safety": "주의 · 안전거래 0회",
       "low6": 237000,
       "low6Url": "https://web.joongna.com/product/234997190",
@@ -6116,11 +6116,11 @@
       "brand": "SONY",
       "model": "Sony WH-1000XM6",
       "variant": "기본",
-      "current": 300000,
-      "currentUrl": "https://m.bunjang.co.kr/products/458156071",
-      "safe": 325000,
-      "safeUrl": "https://web.joongna.com/product/235070997",
-      "safety": "주의 · 안전거래 이력 확인불가",
+      "current": 230000,
+      "currentUrl": "https://web.joongna.com/product/234052365",
+      "safe": 230000,
+      "safeUrl": "https://web.joongna.com/product/234052365",
+      "safety": "안전거래 이력 확인됨",
       "low6": 220000,
       "low6Url": "https://web.joongna.com/product/233221389",
       "avg3": 337745,
@@ -6183,8 +6183,8 @@
       "safety": "주의 · 안전거래 이력 확인불가",
       "low6": 450000,
       "low6Url": "https://web.joongna.com/product/233193039",
-      "avg3": 779882,
-      "n3": 51,
+      "avg3": 770898,
+      "n3": 49,
       "note": "3개월 평균은 중고나라 판매가 차트 기준(모델 전체 구성 혼합, 개별 매물 링크 없음). 판매완료 판매 시각은 마지막 수정 시각으로 근사."
     },
     {
@@ -6326,10 +6326,10 @@
       "brand": "SONY",
       "model": "Sony a7C II",
       "variant": "바디",
-      "current": 690000,
-      "currentUrl": "https://web.joongna.com/product/235092781",
-      "safe": 1590000,
-      "safeUrl": "https://web.joongna.com/product/234739096",
+      "current": 1250000,
+      "currentUrl": "https://web.joongna.com/product/235009318",
+      "safe": 1480000,
+      "safeUrl": "https://web.joongna.com/product/234165944",
       "safety": "주의 · 안전거래 0회",
       "low6": 900000,
       "low6Url": "https://web.joongna.com/product/233679529",
@@ -6393,8 +6393,8 @@
       "safety": "주의 · 안전거래 이력 확인불가",
       "low6": 2800000,
       "low6Url": "https://web.joongna.com/product/233289461",
-      "avg3": 2864611,
-      "n3": 18,
+      "avg3": 2856647,
+      "n3": 17,
       "note": "3개월 평균은 중고나라 판매가 차트 기준(모델 전체 구성 혼합, 개별 매물 링크 없음). 판매완료 판매 시각은 마지막 수정 시각으로 근사."
     },
     {
@@ -6483,8 +6483,8 @@
       "safety": "주의 · 안전거래 이력 확인불가",
       "low6": 150000,
       "low6Url": "https://web.joongna.com/product/235022459",
-      "avg3": 238776,
-      "n3": 107,
+      "avg3": 238575,
+      "n3": 106,
       "note": "3개월 평균은 중고나라 판매가 차트 기준(모델 전체 구성 혼합, 개별 매물 링크 없음). 판매완료 판매 시각은 마지막 수정 시각으로 근사."
     },
     {
@@ -6498,8 +6498,8 @@
       "safety": "주의 · 안전거래 이력 확인불가",
       "low6": 150000,
       "low6Url": "https://web.joongna.com/product/231277063",
-      "avg3": 197778,
-      "n3": 9,
+      "avg3": 199000,
+      "n3": 10,
       "note": "3개월 평균은 중고나라 판매가 차트 기준(모델 전체 구성 혼합, 개별 매물 링크 없음). 판매완료 판매 시각은 마지막 수정 시각으로 근사."
     },
     {
@@ -6603,8 +6603,8 @@
       "safety": "안전거래 이력 확인됨",
       "low6": 195000,
       "low6Url": "https://web.joongna.com/product/231049267",
-      "avg3": 314000,
-      "n3": 10,
+      "avg3": 316364,
+      "n3": 11,
       "note": "3개월 평균은 중고나라 판매가 차트 기준(모델 전체 구성 혼합, 개별 매물 링크 없음). 판매완료 판매 시각은 마지막 수정 시각으로 근사."
     },
     {
@@ -6618,8 +6618,8 @@
       "safety": "주의 · 안전거래 0회",
       "low6": 240000,
       "low6Url": "https://m.bunjang.co.kr/products/436063641",
-      "avg3": 314000,
-      "n3": 10,
+      "avg3": 316364,
+      "n3": 11,
       "note": "3개월 평균은 중고나라 판매가 차트 기준(모델 전체 구성 혼합, 개별 매물 링크 없음). 판매완료 판매 시각은 마지막 수정 시각으로 근사."
     },
     {
@@ -6648,8 +6648,8 @@
       "safety": "안전거래 이력 확인됨",
       "low6": 210000,
       "low6Url": "https://web.joongna.com/product/235004699",
-      "avg3": 314000,
-      "n3": 10,
+      "avg3": 316364,
+      "n3": 11,
       "note": "3개월 평균은 중고나라 판매가 차트 기준(모델 전체 구성 혼합, 개별 매물 링크 없음). 판매완료 판매 시각은 마지막 수정 시각으로 근사."
     },
     {
@@ -6809,7 +6809,7 @@
       "current": 270000,
       "currentUrl": "https://web.joongna.com/product/234394443",
       "safe": 310000,
-      "safeUrl": "https://web.joongna.com/product/234442563",
+      "safeUrl": "https://web.joongna.com/product/234524730",
       "safety": "주의 · 안전거래 0회",
       "low6": 310000,
       "low6Url": "https://web.joongna.com/product/233290594",
@@ -6822,14 +6822,14 @@
       "model": "Galaxy S24",
       "variant": "256GB",
       "current": 320000,
-      "currentUrl": "https://web.joongna.com/product/234608684",
+      "currentUrl": "https://web.joongna.com/product/234319085",
       "safe": 320000,
       "safeUrl": "https://web.joongna.com/product/234608684",
-      "safety": "안전거래 이력 확인됨",
+      "safety": "주의 · 안전거래 0회",
       "low6": 250000,
       "low6Url": "https://web.joongna.com/product/233249599",
-      "avg3": 448500,
-      "n3": 4,
+      "avg3": 450000,
+      "n3": 5,
       "note": "3개월 평균은 중고나라 판매가 차트 기준(모델 전체 구성 혼합, 개별 매물 링크 없음). 판매완료 판매 시각은 마지막 수정 시각으로 근사."
     },
     {
@@ -6843,8 +6843,8 @@
       "safety": "주의 · 안전거래 0회",
       "low6": 380000,
       "low6Url": "https://web.joongna.com/product/234801435",
-      "avg3": 448500,
-      "n3": 4,
+      "avg3": 450000,
+      "n3": 5,
       "note": "3개월 평균은 중고나라 판매가 차트 기준(모델 전체 구성 혼합, 개별 매물 링크 없음). 판매완료 판매 시각은 마지막 수정 시각으로 근사."
     },
     {
@@ -6873,8 +6873,8 @@
       "safety": "안전거래 이력 확인됨",
       "low6": 245000,
       "low6Url": "https://web.joongna.com/product/235031677",
-      "avg3": 448500,
-      "n3": 4,
+      "avg3": 450000,
+      "n3": 5,
       "note": "3개월 평균은 중고나라 판매가 차트 기준(모델 전체 구성 혼합, 개별 매물 링크 없음). 판매완료 판매 시각은 마지막 수정 시각으로 근사."
     },
     {
@@ -6948,8 +6948,8 @@
       "safety": "안전거래 이력 확인됨",
       "low6": 500000,
       "low6Url": "https://web.joongna.com/product/234648252",
-      "avg3": 642806,
-      "n3": 93,
+      "avg3": 640379,
+      "n3": 95,
       "note": "3개월 평균은 중고나라 판매가 차트 기준(모델 전체 구성 혼합, 개별 매물 링크 없음). 판매완료 판매 시각은 마지막 수정 시각으로 근사."
     },
     {
@@ -6963,8 +6963,8 @@
       "safety": "주의 · 안전거래 0회",
       "low6": 400000,
       "low6Url": "https://web.joongna.com/product/233189166",
-      "avg3": 642806,
-      "n3": 93,
+      "avg3": 640379,
+      "n3": 95,
       "note": "3개월 평균은 중고나라 판매가 차트 기준(모델 전체 구성 혼합, 개별 매물 링크 없음). 판매완료 판매 시각은 마지막 수정 시각으로 근사."
     },
     {
@@ -6978,8 +6978,8 @@
       "safety": "주의 · 안전거래 0회",
       "low6": 400000,
       "low6Url": "https://web.joongna.com/product/233960775",
-      "avg3": 642806,
-      "n3": 93,
+      "avg3": 640379,
+      "n3": 95,
       "note": "3개월 평균은 중고나라 판매가 차트 기준(모델 전체 구성 혼합, 개별 매물 링크 없음). 판매완료 판매 시각은 마지막 수정 시각으로 근사."
     },
     {
@@ -7008,8 +7008,8 @@
       "safety": "주의 · 안전거래 이력 확인불가",
       "low6": 500000,
       "low6Url": "https://web.joongna.com/product/233487946",
-      "avg3": 642806,
-      "n3": 93,
+      "avg3": 640379,
+      "n3": 95,
       "note": "3개월 평균은 중고나라 판매가 차트 기준(모델 전체 구성 혼합, 개별 매물 링크 없음). 판매완료 판매 시각은 마지막 수정 시각으로 근사."
     },
     {
@@ -7053,8 +7053,8 @@
       "safety": "주의 · 안전거래 0회",
       "low6": 220000,
       "low6Url": "https://web.joongna.com/product/234850188",
-      "avg3": 360800,
-      "n3": 5,
+      "avg3": 366000,
+      "n3": 4,
       "note": "판매완료 판매 시각은 마지막 수정 시각으로 근사."
     },
     {
@@ -7076,14 +7076,14 @@
       "brand": "Samsung",
       "model": "Galaxy S25",
       "variant": "256GB",
-      "current": 390000,
-      "currentUrl": "https://web.joongna.com/product/234896111",
+      "current": 400000,
+      "currentUrl": "https://web.joongna.com/product/234646331",
       "safe": 410000,
       "safeUrl": "https://web.joongna.com/product/234590259",
       "safety": "주의 · 안전거래 0회",
       "low6": 400000,
       "low6Url": "https://web.joongna.com/product/233295005",
-      "avg3": 520000,
+      "avg3": 516667,
       "n3": 3,
       "note": "3개월 평균은 중고나라 판매가 차트 기준(모델 전체 구성 혼합, 개별 매물 링크 없음). 판매완료 판매 시각은 마지막 수정 시각으로 근사."
     },
@@ -7098,7 +7098,7 @@
       "safety": "안전거래 이력 확인됨",
       "low6": 450000,
       "low6Url": "https://web.joongna.com/product/233096570",
-      "avg3": 520000,
+      "avg3": 516667,
       "n3": 3,
       "note": "3개월 평균은 중고나라 판매가 차트 기준(모델 전체 구성 혼합, 개별 매물 링크 없음). 판매완료 판매 시각은 마지막 수정 시각으로 근사."
     },
@@ -7128,7 +7128,7 @@
       "safety": "주의 · 안전거래 0회",
       "low6": 400000,
       "low6Url": "https://web.joongna.com/product/234190915",
-      "avg3": 520000,
+      "avg3": 516667,
       "n3": 3,
       "note": "3개월 평균은 중고나라 판매가 차트 기준(모델 전체 구성 혼합, 개별 매물 링크 없음). 판매완료 판매 시각은 마지막 수정 시각으로 근사."
     },
@@ -7143,8 +7143,8 @@
       "safety": "안전거래 이력 확인됨",
       "low6": 410000,
       "low6Url": "https://m.bunjang.co.kr/products/436536535",
-      "avg3": 600948,
-      "n3": 82,
+      "avg3": 599973,
+      "n3": 83,
       "note": "3개월 평균은 중고나라 판매가 차트 기준(모델 전체 구성 혼합, 개별 매물 링크 없음). 판매완료 판매 시각은 마지막 수정 시각으로 근사."
     },
     {
@@ -7158,8 +7158,8 @@
       "safety": "주의 · 안전거래 0회",
       "low6": 563750,
       "low6Url": "https://web.joongna.com/product/234695562",
-      "avg3": 600948,
-      "n3": 82,
+      "avg3": 599973,
+      "n3": 83,
       "note": "3개월 평균은 중고나라 판매가 차트 기준(모델 전체 구성 혼합, 개별 매물 링크 없음). 판매완료 판매 시각은 마지막 수정 시각으로 근사."
     },
     {
@@ -7188,8 +7188,8 @@
       "safety": "주의 · 안전거래 0회",
       "low6": 480000,
       "low6Url": "https://web.joongna.com/product/234492774",
-      "avg3": 600948,
-      "n3": 82,
+      "avg3": 599973,
+      "n3": 83,
       "note": "3개월 평균은 중고나라 판매가 차트 기준(모델 전체 구성 혼합, 개별 매물 링크 없음). 판매완료 판매 시각은 마지막 수정 시각으로 근사."
     },
     {
@@ -7226,15 +7226,15 @@
       "brand": "Samsung",
       "model": "Galaxy S25 Ultra",
       "variant": "1TB",
-      "current": 1000000,
-      "currentUrl": "https://web.joongna.com/product/234900343",
-      "safe": 1080000,
+      "current": 1050000,
+      "currentUrl": "https://m.bunjang.co.kr/products/463367341",
+      "safe": 1070000,
       "safeUrl": "https://web.joongna.com/product/234610682",
-      "safety": "주의 · 안전거래 0회",
+      "safety": "주의 · 안전거래 이력 확인불가",
       "low6": 830000,
       "low6Url": "https://web.joongna.com/product/234780169",
-      "avg3": 854386,
-      "n3": 171,
+      "avg3": 854142,
+      "n3": 169,
       "note": "3개월 평균은 중고나라 판매가 차트 기준(모델 전체 구성 혼합, 개별 매물 링크 없음). 판매완료 판매 시각은 마지막 수정 시각으로 근사."
     },
     {
@@ -7248,8 +7248,8 @@
       "safety": "안전거래 이력 확인됨",
       "low6": 580000,
       "low6Url": "https://web.joongna.com/product/234702117",
-      "avg3": 854386,
-      "n3": 171,
+      "avg3": 854142,
+      "n3": 169,
       "note": "3개월 평균은 중고나라 판매가 차트 기준(모델 전체 구성 혼합, 개별 매물 링크 없음). 판매완료 판매 시각은 마지막 수정 시각으로 근사."
     },
     {
@@ -7263,8 +7263,8 @@
       "safety": "주의 · 안전거래 0회",
       "low6": 600000,
       "low6Url": "https://web.joongna.com/product/234519243",
-      "avg3": 854386,
-      "n3": 171,
+      "avg3": 854142,
+      "n3": 169,
       "note": "3개월 평균은 중고나라 판매가 차트 기준(모델 전체 구성 혼합, 개별 매물 링크 없음). 판매완료 판매 시각은 마지막 수정 시각으로 근사."
     },
     {
@@ -7293,8 +7293,8 @@
       "safety": "안전거래 이력 확인됨",
       "low6": 700000,
       "low6Url": "https://web.joongna.com/product/233378351",
-      "avg3": 854386,
-      "n3": 171,
+      "avg3": 854142,
+      "n3": 169,
       "note": "3개월 평균은 중고나라 판매가 차트 기준(모델 전체 구성 혼합, 개별 매물 링크 없음). 판매완료 판매 시각은 마지막 수정 시각으로 근사."
     },
     {
@@ -7368,8 +7368,8 @@
       "safety": "주의 · 안전거래 0회",
       "low6": 580000,
       "low6Url": "https://web.joongna.com/product/233847168",
-      "avg3": 788750,
-      "n3": 8,
+      "avg3": 784444,
+      "n3": 9,
       "note": "3개월 평균은 중고나라 판매가 차트 기준(모델 전체 구성 혼합, 개별 매물 링크 없음). 판매완료 판매 시각은 마지막 수정 시각으로 근사."
     },
     {
@@ -7383,19 +7383,19 @@
       "safety": "안전거래 이력 확인됨",
       "low6": 740000,
       "low6Url": "https://web.joongna.com/product/234485272",
-      "avg3": 788750,
-      "n3": 8,
+      "avg3": 784444,
+      "n3": 9,
       "note": "3개월 평균은 중고나라 판매가 차트 기준(모델 전체 구성 혼합, 개별 매물 링크 없음). 판매완료 판매 시각은 마지막 수정 시각으로 근사."
     },
     {
       "brand": "Samsung",
       "model": "Galaxy S26",
       "variant": "고장·파손",
-      "current": 719700,
-      "currentUrl": "https://web.joongna.com/product/235033225",
+      "current": 300000,
+      "currentUrl": "https://m.bunjang.co.kr/products/448234194",
       "safe": 719700,
       "safeUrl": "https://web.joongna.com/product/235033225",
-      "safety": "안전거래 이력 확인됨",
+      "safety": "주의 · 안전거래 이력 확인불가",
       "low6": null,
       "low6Url": null,
       "avg3": null,
@@ -7413,8 +7413,8 @@
       "safety": "주의 · 안전거래 0회",
       "low6": 787000,
       "low6Url": "https://web.joongna.com/product/234298452",
-      "avg3": 788750,
-      "n3": 8,
+      "avg3": 784444,
+      "n3": 9,
       "note": "3개월 평균은 중고나라 판매가 차트 기준(모델 전체 구성 혼합, 개별 매물 링크 없음). 판매완료 판매 시각은 마지막 수정 시각으로 근사."
     },
     {
@@ -7428,8 +7428,8 @@
       "safety": "안전거래 이력 확인됨",
       "low6": 1100000,
       "low6Url": "https://web.joongna.com/product/234282311",
-      "avg3": 1171396,
-      "n3": 149,
+      "avg3": 1170189,
+      "n3": 148,
       "note": "3개월 평균은 중고나라 판매가 차트 기준(모델 전체 구성 혼합, 개별 매물 링크 없음). 판매완료 판매 시각은 마지막 수정 시각으로 근사."
     },
     {
@@ -7437,14 +7437,14 @@
       "model": "Galaxy S26 Ultra",
       "variant": "256GB",
       "current": 390000,
-      "currentUrl": "https://m.bunjang.co.kr/products/461572403",
+      "currentUrl": "https://m.bunjang.co.kr/products/461565425",
       "safe": 940000,
       "safeUrl": "https://web.joongna.com/product/234715600",
       "safety": "주의 · 안전거래 이력 확인불가",
       "low6": 900000,
       "low6Url": "https://web.joongna.com/product/232964300",
-      "avg3": 1171396,
-      "n3": 149,
+      "avg3": 1170189,
+      "n3": 148,
       "note": "3개월 평균은 중고나라 판매가 차트 기준(모델 전체 구성 혼합, 개별 매물 링크 없음). 판매완료 판매 시각은 마지막 수정 시각으로 근사."
     },
     {
@@ -7458,8 +7458,8 @@
       "safety": "주의 · 안전거래 0회",
       "low6": 900000,
       "low6Url": "https://web.joongna.com/product/234774587",
-      "avg3": 1171396,
-      "n3": 149,
+      "avg3": 1170189,
+      "n3": 148,
       "note": "3개월 평균은 중고나라 판매가 차트 기준(모델 전체 구성 혼합, 개별 매물 링크 없음). 판매완료 판매 시각은 마지막 수정 시각으로 근사."
     },
     {
@@ -7482,14 +7482,14 @@
       "model": "Galaxy S26 Ultra",
       "variant": "용량 미확인",
       "current": 1100000,
-      "currentUrl": "https://web.joongna.com/product/234445087",
+      "currentUrl": "https://web.joongna.com/product/234446329",
       "safe": 1100000,
-      "safeUrl": "https://web.joongna.com/product/234445087",
+      "safeUrl": "https://web.joongna.com/product/234446329",
       "safety": "안전거래 이력 확인됨",
       "low6": 1050000,
       "low6Url": "https://web.joongna.com/product/233531041",
-      "avg3": 1171396,
-      "n3": 149,
+      "avg3": 1170189,
+      "n3": 148,
       "note": "3개월 평균은 중고나라 판매가 차트 기준(모델 전체 구성 혼합, 개별 매물 링크 없음). 판매완료 판매 시각은 마지막 수정 시각으로 근사."
     },
     {
@@ -7563,8 +7563,8 @@
       "safety": "안전거래 이력 확인됨",
       "low6": 500000,
       "low6Url": "https://web.joongna.com/product/234793785",
-      "avg3": 577609,
-      "n3": 69,
+      "avg3": 575786,
+      "n3": 70,
       "note": "3개월 평균은 중고나라 판매가 차트 기준(모델 전체 구성 혼합, 개별 매물 링크 없음). 판매완료 판매 시각은 마지막 수정 시각으로 근사."
     },
     {
@@ -7578,8 +7578,8 @@
       "safety": "안전거래 이력 확인됨",
       "low6": 650000,
       "low6Url": "https://web.joongna.com/product/234750602",
-      "avg3": 577609,
-      "n3": 69,
+      "avg3": 575786,
+      "n3": 70,
       "note": "3개월 평균은 중고나라 판매가 차트 기준(모델 전체 구성 혼합, 개별 매물 링크 없음). 판매완료 판매 시각은 마지막 수정 시각으로 근사."
     },
     {
@@ -7608,8 +7608,8 @@
       "safety": "주의 · 안전거래 이력 확인불가",
       "low6": 520000,
       "low6Url": "https://web.joongna.com/product/234991819",
-      "avg3": 577609,
-      "n3": 69,
+      "avg3": 575786,
+      "n3": 70,
       "note": "3개월 평균은 중고나라 판매가 차트 기준(모델 전체 구성 혼합, 개별 매물 링크 없음). 판매완료 판매 시각은 마지막 수정 시각으로 근사."
     },
     {
@@ -7631,8 +7631,8 @@
       "brand": "Samsung",
       "model": "Galaxy Tab S10 Ultra",
       "variant": "기본",
-      "current": 560000,
-      "currentUrl": "https://web.joongna.com/product/235092885",
+      "current": 600000,
+      "currentUrl": "https://web.joongna.com/product/234953372",
       "safe": 890000,
       "safeUrl": "https://web.joongna.com/product/234823594",
       "safety": "주의 · 안전거래 0회",
@@ -7676,15 +7676,15 @@
       "brand": "Samsung",
       "model": "Galaxy Tab S11",
       "variant": "128GB",
-      "current": 750000,
-      "currentUrl": "https://web.joongna.com/product/235081486",
+      "current": 790000,
+      "currentUrl": "https://web.joongna.com/product/234964273",
       "safe": 840000,
       "safeUrl": "https://web.joongna.com/product/235047897",
       "safety": "주의 · 안전거래 0회",
-      "low6": 740000,
-      "low6Url": "https://web.joongna.com/product/234175779",
-      "avg3": 911140,
-      "n3": 86,
+      "low6": 750000,
+      "low6Url": "https://web.joongna.com/product/234545917",
+      "avg3": 909636,
+      "n3": 88,
       "note": "3개월 평균은 중고나라 판매가 차트 기준(모델 전체 구성 혼합, 개별 매물 링크 없음). 판매완료 판매 시각은 마지막 수정 시각으로 근사."
     },
     {
@@ -7698,8 +7698,8 @@
       "safety": "주의 · 안전거래 이력 확인불가",
       "low6": 780000,
       "low6Url": "https://web.joongna.com/product/234703887",
-      "avg3": 911140,
-      "n3": 86,
+      "avg3": 909636,
+      "n3": 88,
       "note": "3개월 평균은 중고나라 판매가 차트 기준(모델 전체 구성 혼합, 개별 매물 링크 없음). 판매완료 판매 시각은 마지막 수정 시각으로 근사."
     },
     {
@@ -7713,8 +7713,8 @@
       "safety": "주의 · 안전거래 0회",
       "low6": 1200000,
       "low6Url": "https://web.joongna.com/product/234601200",
-      "avg3": 911140,
-      "n3": 86,
+      "avg3": 909636,
+      "n3": 88,
       "note": "3개월 평균은 중고나라 판매가 차트 기준(모델 전체 구성 혼합, 개별 매물 링크 없음). 판매완료 판매 시각은 마지막 수정 시각으로 근사."
     },
     {
@@ -7743,8 +7743,8 @@
       "safety": "주의 · 안전거래 0회",
       "low6": 710000,
       "low6Url": "https://web.joongna.com/product/234819538",
-      "avg3": 911140,
-      "n3": 86,
+      "avg3": 909636,
+      "n3": 88,
       "note": "3개월 평균은 중고나라 판매가 차트 기준(모델 전체 구성 혼합, 개별 매물 링크 없음). 판매완료 판매 시각은 마지막 수정 시각으로 근사."
     },
     {
@@ -7781,8 +7781,8 @@
       "brand": "Samsung",
       "model": "Galaxy Tab S11 Ultra",
       "variant": "512GB",
-      "current": 520000,
-      "currentUrl": "https://web.joongna.com/product/235092219",
+      "current": 980000,
+      "currentUrl": "https://web.joongna.com/product/235013277",
       "safe": 1720000,
       "safeUrl": "https://web.joongna.com/product/234889653",
       "safety": "주의 · 안전거래 0회",
@@ -7858,8 +7858,8 @@
       "variant": "512GB",
       "current": 1500000,
       "currentUrl": "https://web.joongna.com/product/234890113",
-      "safe": 1890000,
-      "safeUrl": "https://web.joongna.com/product/235069395",
+      "safe": 1800000,
+      "safeUrl": "https://web.joongna.com/product/235094545",
       "safety": "주의 · 안전거래 0회",
       "low6": 1770000,
       "low6Url": "https://web.joongna.com/product/235008027",
@@ -7916,8 +7916,8 @@
       "brand": "Samsung",
       "model": "Galaxy Watch 7",
       "variant": "44mm",
-      "current": 120000,
-      "currentUrl": "https://m.bunjang.co.kr/products/463859263",
+      "current": 140000,
+      "currentUrl": "https://m.bunjang.co.kr/products/462755687",
       "safe": null,
       "safeUrl": null,
       "safety": "주의 · 안전거래 이력 확인불가",
@@ -8021,11 +8021,11 @@
       "brand": "Samsung",
       "model": "Galaxy Watch 9",
       "variant": "44mm",
-      "current": 300000,
-      "currentUrl": "https://m.bunjang.co.kr/products/463195540",
+      "current": 250000,
+      "currentUrl": "https://web.joongna.com/product/235097795",
       "safe": 339000,
       "safeUrl": "https://web.joongna.com/product/234976110",
-      "safety": "주의 · 안전거래 이력 확인불가",
+      "safety": "주의 · 안전거래 0회",
       "low6": 180000,
       "low6Url": "https://web.joongna.com/product/234884278",
       "avg3": 307340,
@@ -8086,10 +8086,10 @@
       "safe": 400000,
       "safeUrl": "https://web.joongna.com/product/235025518",
       "safety": "안전거래 이력 확인됨",
-      "low6": 470000,
-      "low6Url": "https://web.joongna.com/product/234845837",
-      "avg3": 607059,
-      "n3": 68,
+      "low6": 440000,
+      "low6Url": "https://web.joongna.com/product/235040478",
+      "avg3": 604783,
+      "n3": 69,
       "note": "3개월 평균은 중고나라 판매가 차트 기준(모델 전체 구성 혼합, 개별 매물 링크 없음). 판매완료 판매 시각은 마지막 수정 시각으로 근사."
     },
     {
@@ -8178,8 +8178,8 @@
       "safety": "주의 · 안전거래 0회",
       "low6": 174000,
       "low6Url": "https://web.joongna.com/product/235025702",
-      "avg3": 331907,
-      "n3": 82,
+      "avg3": 332548,
+      "n3": 81,
       "note": "3개월 평균은 중고나라 판매가 차트 기준(모델 전체 구성 혼합, 개별 매물 링크 없음). 판매완료 판매 시각은 마지막 수정 시각으로 근사."
     },
     {
@@ -8193,8 +8193,8 @@
       "safety": "주의 · 안전거래 이력 확인불가",
       "low6": 235000,
       "low6Url": "https://web.joongna.com/product/233545788",
-      "avg3": 331907,
-      "n3": 82,
+      "avg3": 332548,
+      "n3": 81,
       "note": "3개월 평균은 중고나라 판매가 차트 기준(모델 전체 구성 혼합, 개별 매물 링크 없음). 판매완료 판매 시각은 마지막 수정 시각으로 근사."
     },
     {
@@ -8219,12 +8219,12 @@
       "current": 240000,
       "currentUrl": "https://web.joongna.com/product/234744187",
       "safe": 295000,
-      "safeUrl": "https://web.joongna.com/product/234445569",
+      "safeUrl": "https://web.joongna.com/product/234459439",
       "safety": "주의 · 안전거래 0회",
       "low6": 195000,
       "low6Url": "https://web.joongna.com/product/234904874",
-      "avg3": 331907,
-      "n3": 82,
+      "avg3": 332548,
+      "n3": 81,
       "note": "3개월 평균은 중고나라 판매가 차트 기준(모델 전체 구성 혼합, 개별 매물 링크 없음). 판매완료 판매 시각은 마지막 수정 시각으로 근사."
     },
     {
@@ -8388,23 +8388,23 @@
       "safety": "주의 · 안전거래 0회",
       "low6": null,
       "low6Url": null,
-      "avg3": 430424,
-      "n3": 33,
+      "avg3": 424235,
+      "n3": 34,
       "note": "3개월 평균은 중고나라 판매가 차트 기준(모델 전체 구성 혼합, 개별 매물 링크 없음). 6개월 판매완료 최저가 표본 미확보"
     },
     {
       "brand": "Samsung",
       "model": "Galaxy Z Fold5",
       "variant": "256GB",
-      "current": 250000,
-      "currentUrl": "https://m.bunjang.co.kr/products/463249306",
+      "current": 300000,
+      "currentUrl": "https://web.joongna.com/product/233377567",
       "safe": 340000,
       "safeUrl": "https://web.joongna.com/product/235088941",
-      "safety": "주의 · 안전거래 이력 확인불가",
+      "safety": "주의 · 안전거래 0회",
       "low6": 350000,
       "low6Url": "https://web.joongna.com/product/234637789",
-      "avg3": 430424,
-      "n3": 33,
+      "avg3": 424235,
+      "n3": 34,
       "note": "3개월 평균은 중고나라 판매가 차트 기준(모델 전체 구성 혼합, 개별 매물 링크 없음). 판매완료 판매 시각은 마지막 수정 시각으로 근사."
     },
     {
@@ -8418,8 +8418,8 @@
       "safety": "안전거래 이력 확인됨",
       "low6": 309000,
       "low6Url": "https://web.joongna.com/product/233565288",
-      "avg3": 430424,
-      "n3": 33,
+      "avg3": 424235,
+      "n3": 34,
       "note": "3개월 평균은 중고나라 판매가 차트 기준(모델 전체 구성 혼합, 개별 매물 링크 없음). 판매완료 판매 시각은 마지막 수정 시각으로 근사."
     },
     {
@@ -8448,8 +8448,8 @@
       "safety": "안전거래 이력 확인됨",
       "low6": 250000,
       "low6Url": "https://web.joongna.com/product/233422602",
-      "avg3": 430424,
-      "n3": 33,
+      "avg3": 424235,
+      "n3": 34,
       "note": "3개월 평균은 중고나라 판매가 차트 기준(모델 전체 구성 혼합, 개별 매물 링크 없음). 판매완료 판매 시각은 마지막 수정 시각으로 근사."
     },
     {
@@ -8538,8 +8538,8 @@
       "safety": "주의 · 안전거래 0회",
       "low6": 1050000,
       "low6Url": "https://web.joongna.com/product/234138748",
-      "avg3": 1116597,
-      "n3": 72,
+      "avg3": 1102635,
+      "n3": 74,
       "note": "3개월 평균은 중고나라 판매가 차트 기준(모델 전체 구성 혼합, 개별 매물 링크 없음). 판매완료 판매 시각은 마지막 수정 시각으로 근사."
     },
     {
@@ -8553,8 +8553,8 @@
       "safety": "주의 · 안전거래 이력 확인불가",
       "low6": 710000,
       "low6Url": "https://web.joongna.com/product/234301189",
-      "avg3": 1116597,
-      "n3": 72,
+      "avg3": 1102635,
+      "n3": 74,
       "note": "3개월 평균은 중고나라 판매가 차트 기준(모델 전체 구성 혼합, 개별 매물 링크 없음). 판매완료 판매 시각은 마지막 수정 시각으로 근사."
     },
     {
@@ -8566,10 +8566,10 @@
       "safe": 950000,
       "safeUrl": "https://web.joongna.com/product/234688748",
       "safety": "주의 · 안전거래 이력 확인불가",
-      "low6": 800000,
-      "low6Url": "https://web.joongna.com/product/234749334",
-      "avg3": 1116597,
-      "n3": 72,
+      "low6": 600000,
+      "low6Url": "https://web.joongna.com/product/233490336",
+      "avg3": 1102635,
+      "n3": 74,
       "note": "3개월 평균은 중고나라 판매가 차트 기준(모델 전체 구성 혼합, 개별 매물 링크 없음). 판매완료 판매 시각은 마지막 수정 시각으로 근사."
     },
     {
@@ -8598,8 +8598,8 @@
       "safety": "주의 · 안전거래 0회",
       "low6": 1400000,
       "low6Url": "https://web.joongna.com/product/233544711",
-      "avg3": 1116597,
-      "n3": 72,
+      "avg3": 1102635,
+      "n3": 74,
       "note": "3개월 평균은 중고나라 판매가 차트 기준(모델 전체 구성 혼합, 개별 매물 링크 없음). 판매완료 판매 시각은 마지막 수정 시각으로 근사."
     },
     {
@@ -8613,8 +8613,8 @@
       "safety": "안전거래 이력 확인됨",
       "low6": 2200000,
       "low6Url": "https://web.joongna.com/product/234501408",
-      "avg3": 1776832,
-      "n3": 110,
+      "avg3": 1781401,
+      "n3": 101,
       "note": "3개월 평균은 중고나라 판매가 차트 기준(모델 전체 구성 혼합, 개별 매물 링크 없음). 판매완료 판매 시각은 마지막 수정 시각으로 근사."
     },
     {
@@ -8628,8 +8628,8 @@
       "safety": "주의 · 안전거래 이력 확인불가",
       "low6": 1350000,
       "low6Url": "https://web.joongna.com/product/234703794",
-      "avg3": 1776832,
-      "n3": 110,
+      "avg3": 1781401,
+      "n3": 101,
       "note": "3개월 평균은 중고나라 판매가 차트 기준(모델 전체 구성 혼합, 개별 매물 링크 없음). 판매완료 판매 시각은 마지막 수정 시각으로 근사."
     },
     {
@@ -8643,8 +8643,8 @@
       "safety": "주의 · 안전거래 이력 확인불가",
       "low6": 1600000,
       "low6Url": "https://web.joongna.com/product/234309198",
-      "avg3": 1776832,
-      "n3": 110,
+      "avg3": 1781401,
+      "n3": 101,
       "note": "3개월 평균은 중고나라 판매가 차트 기준(모델 전체 구성 혼합, 개별 매물 링크 없음). 판매완료 판매 시각은 마지막 수정 시각으로 근사."
     },
     {
@@ -8673,8 +8673,8 @@
       "safety": "주의 · 안전거래 이력 확인불가",
       "low6": 1500000,
       "low6Url": "https://web.joongna.com/product/234542555",
-      "avg3": 1776832,
-      "n3": 110,
+      "avg3": 1781401,
+      "n3": 101,
       "note": "3개월 평균은 중고나라 판매가 차트 기준(모델 전체 구성 혼합, 개별 매물 링크 없음). 판매완료 판매 시각은 마지막 수정 시각으로 근사."
     },
     {
@@ -8776,11 +8776,11 @@
       "safe": 380000,
       "safeUrl": "https://web.joongna.com/product/235053174",
       "safety": "주의 · 안전거래 0회",
-      "low6": null,
-      "low6Url": null,
+      "low6": 250000,
+      "low6Url": "https://web.joongna.com/product/235048825",
       "avg3": 408020,
       "n3": 50,
-      "note": "3개월 평균은 중고나라 판매가 차트 기준(모델 전체 구성 혼합, 개별 매물 링크 없음). 6개월 판매완료 최저가 표본 미확보"
+      "note": "3개월 평균은 중고나라 판매가 차트 기준(모델 전체 구성 혼합, 개별 매물 링크 없음). 판매완료 판매 시각은 마지막 수정 시각으로 근사."
     },
     {
       "brand": "Valve",
@@ -8831,8 +8831,8 @@
       "brand": "Valve",
       "model": "Steam Deck OLED",
       "variant": "1TB",
-      "current": 650000,
-      "currentUrl": "https://web.joongna.com/product/235068484",
+      "current": 600000,
+      "currentUrl": "https://web.joongna.com/product/235100666",
       "safe": 740000,
       "safeUrl": "https://web.joongna.com/product/234989235",
       "safety": "주의 · 안전거래 0회",
